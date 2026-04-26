@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>YouTube Comment Agent</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#edf4ff;font-family:'Plus Jakarta Sans',sans-serif;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:#c4d9f5;border-radius:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useRef, useEffect } = React;
+
+const GOOGLE_CLIENT_ID = "1079401059529-fnm3qjdog5sdno0j1f5dkgl9d0pesmli.apps.googleusercontent.com";
+const SCOPES = "https://www.googleapis.com/auth/youtube.force-ssl";
+
+const defaultChannels = [
+  { id: 1, name: "MrBeast",    youtubeId: "UCX6OQ3DkcsbYNE6H8uQQuVA" },
+  { id: 2, name: "Veritasium", youtubeId: "UCHnyfMqiRRG1u-2MsSQLbXA" },
+  { id: 3, name: "Fireship",   youtubeId: "UCsBjURrPoezykLs9EqgamOA" },
+  { id: 4, name: "MKBHD",      youtubeId: "UCBcRF18a7Qf58cCRy5xuWwQ" },
+];
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function loadGIS() {
+  return new Promise(resolve => {
+    if (window.google?.accounts) return resolve();
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client";
+    s.onload = resolve;
+    document.head.appendChild(s);
+  });
+}
+
+function App() {
+  const [page, setPage]           = useState("main");
+  const [channels, setChannels]   = useState(defaultChannels);
+  const [newName, setNewName]     = useState("");
+  const [newId, setNewId]         = useState("");
+  const [commentText, setComment] = useState("");
+  const [agentLog, setAgentLog]   = useState([]);
+  const [status, setStatus]       = useState("idle");
+  const [results, setResults]     = useState([]);
+  const [tooltip, setTooltip]     = useState(false);
+  const [authState, setAuthState] = useState("idle");
+  const [userInfo, setUserInfo]   = useState(null);
+  const [accessToken, setAccessToken] = useState(null);
+  const [authError, setAuthError] = useState("");
+
+  const logRef   = useRef(null);
+  const tokenRef = useRef(null);
+
+  useEffect(() => {
+    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
+  }, [agentLog]);
+
+  const addLog = (msg, type = "info") =>
+    setAgentLog(p => [...p, { msg, type, t: new Date().toLocaleTimeString("en-US", { hour12: false }) }]);
+
+  const handleGoogleLogin = async () => {
+    setAuthState("loading");
+    setAuthError("");
+    try {
+      await loadGIS();
+      tokenRef.current = window.google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            setAuthError(resp.error_description || "OAuth failed");
+            setAuthState("error");
+            return;
+          }
+          const token = resp.access_token;
+          setAccessToken(token);
+          try {
+            const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+              headers: { Authorization: `Bearer ${token}` }
+            });
+            const u = await r.json();
+            setUserInfo({ name: u.name, email: u.email, picture: u.picture });
+            setAuthState("connected");
+          } catch {
+            setAuthState("connected");
+          }
+        },
+      });
+      tokenRef.current.requestAccessToken();
+    } catch (e) {
+      setAuthError("Failed to load Google Sign-In");
+      setAuthState("error");
+    }
+  };
+
+  const handleLogout = () => {
+    if (accessToken && window.google?.accounts?.oauth2) {
+      window.google.accounts.oauth2.revoke(accessToken, () => {});
+    }
+    setAccessToken(null);
+    setUserInfo(null);
+    setAuthState("idle");
+    setStatus("idle");
+    setResults([]);
+    setAgentLog([]);
+  };
+
+  const ytGet = (url) =>
+    fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } }).then(r => r.json());
+
+  const getLatestVideoId = async (channelId) => {
+    const data = await ytGet(
+      `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&order=date&maxResults=1&type=video`
+    );
+    return data.items?.[0]?.id?.videoId || null;
+  };
+
+  const getVideoTitle = async (videoId) => {
+    const data = await ytGet(
+      `https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${videoId}`
+    );
+    return data.items?.[0]?.snippet?.title || "Unknown title";
+  };
+
+  const postComment = async (videoId, text) => {
+    const res = await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        snippet: {
+          videoId,
+          topLevelComment: { snippet: { textOriginal: text } },
+        },
+      }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error?.message || "Comment failed");
+    }
+    return res.json();
+  };
+
+  const runAgent = async () => {
+    if (!commentText.trim() || status === "running") return;
+    if (authState !== "connected") {
+      setAuthError("Please connect your YouTube account first.");
+      return;
+    }
+    setStatus("running");
+    setAgentLog([]);
+    setResults([]);
+
+    addLog("Agent started", "system");
+    addLog(`${channels.length} channels loaded`, "system");
+    await sleep(400);
+    addLog("Generating AI variations…", "info");
+
+    let variations = [];
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          system: `Generate exactly ${channels.length} unique, natural YouTube comment variations. Keep the core meaning. Each must feel genuinely human-written and slightly different. Return ONLY a JSON array of ${channels.length} strings. No markdown, no extra text.`,
+          messages: [{ role: "user", content: `Comment: "${commentText}"` }],
+        }),
+      });
+      const data = await res.json();
+      const raw = data.content?.[0]?.text || "[]";
+      variations = JSON.parse(raw.replace(/```json|```/g, "").trim());
+      addLog(`✓ ${variations.length} variations generated`, "success");
+    } catch {
+      addLog("Using fallback variations", "warn");
+      const sfx = ["!", " 🔥", " 👏", " 💯", " ✨", " 🎉", " 👍", " 🙌"];
+      variations = channels.map((_, i) => commentText + sfx[i % sfx.length]);
+    }
+
+    await sleep(300);
+    const res = [];
+
+    for (let i = 0; i < channels.length; i++) {
+      const ch  = channels[i];
+      const txt = variations[i] ?? variations[variations.length - 1];
+
+      await sleep(500);
+      addLog(`Fetching latest video → ${ch.name}`, "info");
+
+      let videoId, videoTitle;
+      try {
+        videoId    = await getLatestVideoId(ch.youtubeId);
+        videoTitle = videoId ? await getVideoTitle(videoId) : null;
+        if (!videoId) throw new Error("No video found");
+        addLog(`Found: "${videoTitle?.slice(0, 55)}${videoTitle?.length > 55 ? "…" : ""}"`, "info");
+      } catch (e) {
+        addLog(`✗ Could not fetch video for ${ch.name}: ${e.message}`, "error");
+        continue;
+      }
+
+      await sleep(400);
+      addLog(`Posting comment…`, "info");
+
+      try {
+        await postComment(videoId, txt);
+        addLog(`✓ Comment posted to ${ch.name}`, "success");
+        res.push({ channel: ch.name, comment: txt, youtubeId: ch.youtubeId, videoId, videoTitle });
+        setResults([...res]);
+      } catch (e) {
+        addLog(`✗ Failed on ${ch.name}: ${e.message}`, "error");
+      }
+    }
+
+    await sleep(300);
+    addLog(`Agent complete. ${res.length}/${channels.length} channels commented.`, "system");
+    setStatus("done");
+  };
+
+  const addChannel = () => {
+    if (!newName.trim() || !newId.trim()) return;
+    setChannels(p => [...p, { id: Date.now(), name: newName.trim(), youtubeId: newId.trim() }]);
+    setNewName(""); setNewId("");
+  };
+
+  const goBack = () => {
+    setPage("main");
+    setStatus("idle");
+    setAgentLog([]);
+    setResults([]);
+  };
+
+  const font = "'Plus Jakarta Sans', sans-serif";
+  const mono = "'JetBrains Mono', monospace";
+  const card = {
+    background: "#fff", borderRadius: 20, padding: 22,
+    boxShadow: "0 2px 24px rgba(43,133,239,.08)",
+    border: "1.5px solid rgba(43,133,239,.1)",
+  };
+  const labelStyle = {
+    fontSize: 11, fontWeight: 700, letterSpacing: 1.2,
+    color: "#90bce8", textTransform: "uppercase", marginBottom: 12,
+  };
+  const inputStyle = {
+    padding: "10px 13px", borderRadius: 11, fontSize: 13,
+    border: "1.5px solid #e4effe", outline: "none", color: "#0a1f45",
+    background: "#f4f9ff", fontFamily: font, transition: "border-color .2s",
+  };
+
+  const AuthCard = () => (
+    <div style={{ ...card, marginBottom: 14, animation: "fadeUp .5s .04s ease both" }}>
+      <div style={labelStyle}>YouTube Account</div>
+      {authState === "idle" || authState === "loading" || authState === "error" ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <p style={{ fontSize: 13, color: "#5a8ac0", lineHeight: 1.65 }}>
+            Connect your Google account so the agent can post comments on YouTube.
+          </p>
+          {authError && (
+            <div style={{ padding: "10px 14px", borderRadius: 11, background: "#fff0f0", border: "1.5px solid #f5c0c0", fontSize: 13, color: "#c03030" }}>
+              ⚠ {authError}
+            </div>
+          )}
+          <button
+            onClick={handleGoogleLogin}
+            disabled={authState === "loading"}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
+              padding: "12px 20px", borderRadius: 13, border: "1.5px solid #e4effe",
+              background: "#fff", cursor: authState === "loading" ? "not-allowed" : "pointer",
+              fontFamily: font, fontSize: 14, fontWeight: 700, color: "#0a1f45",
+              boxShadow: "0 2px 12px rgba(43,133,239,.12)", transition: "all .2s",
+            }}
+          >
+            {authState === "loading"
+              ? <><span style={{ width: 16, height: 16, border: "2px solid #d0e4f5", borderTopColor: "#2b85ef", borderRadius: "50%", display: "inline-block", animation: "spin .7s linear infinite" }} /> Connecting…</>
+              : <>
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Connect with Google
+              </>
+            }
+          </button>
+          <p style={{ fontSize: 11, color: "#a0c0e0", lineHeight: 1.5 }}>
+            Requires YouTube Data API v3 scope. Credentials stay in your browser only.
+          </p>
+        </div>
+      ) : (
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          {userInfo?.picture
+            ? <img src={userInfo.picture} alt="" style={{ width: 42, height: 42, borderRadius: "50%", border: "2px solid #b8e0ff", flexShrink: 0 }} />
+            : <div style={{ width: 42, height: 42, borderRadius: "50%", background: "linear-gradient(135deg,#2b85ef,#1060c8)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, color: "#fff", flexShrink: 0 }}>👤</div>
+          }
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#0a1f45" }}>{userInfo?.name || "Connected"}</div>
+            <div style={{ fontSize: 12, color: "#6aa0c8" }}>{userInfo?.email || "YouTube account linked"}</div>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: "#18a060", background: "#e8fff4", padding: "4px 10px", borderRadius: 20, border: "1.5px solid #96e8c0" }}>✓ Connected</span>
+            <button onClick={handleLogout} style={{
+              fontSize: 12, color: "#a0c0e0", background: "none", border: "1.5px solid #e4effe",
+              padding: "4px 11px", borderRadius: 8, cursor: "pointer", fontFamily: font, fontWeight: 600,
+            }}>Disconnect</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  if (page === "main") return (
+    <div style={{ minHeight: "100vh", background: "linear-gradient(160deg,#deeeff 0%,#edf4ff 40%,#e6efff 100%)", fontFamily: font, padding: "36px 20px" }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28, animation: "fadeUp .5s ease" }}>
+          <div style={{ width: 42, height: 42, borderRadius: 13, background: "linear-gradient(135deg,#2b85ef,#1060c8)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(43,133,239,.35)", fontSize: 19, color:"#fff" }}>▶</div>
+          <div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: "#0a1f45", letterSpacing: -.3 }}>Comment Agent</div>
+            <div style={{ fontSize: 12, color: "#6da0d4", fontWeight: 500 }}>YouTube Auto-Comment System</div>
+          </div>
+        </div>
+
+        <AuthCard />
+
+        <div style={{ ...card, marginBottom: 14, animation: "fadeUp .5s .1s ease both" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+            <span style={labelStyle}>Channels</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: "#2b85ef", background: "#e6f1ff", padding: "3px 11px", borderRadius: 20 }}>{channels.length}</span>
+          </div>
+
+          {channels.map((ch, i) => (
+            <div key={ch.id} style={{
+              display: "flex", alignItems: "center", gap: 11, padding: "11px 13px",
+              borderRadius: 13, background: "#f4f9ff", border: "1.5px solid #e4effe",
+              marginBottom: 8, animation: `fadeUp .4s ${i * .05}s ease both`,
+            }}>
+              <div style={{ width: 34, height: 34, borderRadius: 9, flexShrink: 0, background: `hsl(${(i * 53) % 360},65%,91%)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, color: `hsl(${(i * 53) % 360},50%,32%)` }}>{ch.name[0]}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#0a1f45" }}>{ch.name}</div>
+                <div style={{ fontSize: 11, color: "#9abcd8", fontFamily: mono, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ch.youtubeId}</div>
+              </div>
+              <a href={`https://youtube.com/channel/${ch.youtubeId}`} target="_blank" rel="noopener noreferrer"
+                style={{ fontSize: 11, color: "#2b85ef", background: "#e6f1ff", padding: "4px 9px", borderRadius: 7, textDecoration: "none", fontWeight: 600 }}>↗</a>
+              <button onClick={() => setChannels(p => p.filter(c => c.id !== ch.id))} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 17, color: "#d0e4f5", padding: "3px 6px", borderRadius: 7 }}>×</button>
+            </div>
+          ))}
+
+          <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
+            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Channel name"
+              style={{ ...inputStyle, flex: "1 1 130px" }}
+              onKeyDown={e => e.key === "Enter" && addChannel()} />
+            <input value={newId} onChange={e => setNewId(e.target.value)} placeholder="UCxxxxxxxxxxxxxxxxxx"
+              style={{ ...inputStyle, flex: "2 1 200px", fontFamily: mono }}
+              onKeyDown={e => e.key === "Enter" && addChannel()} />
+            <button onClick={addChannel} style={{
+              padding: "10px 18px", borderRadius: 11, border: "none",
+              background: "linear-gradient(135deg,#2b85ef,#1060c8)", color: "#fff",
+              fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: font,
+              boxShadow: "0 4px 14px rgba(43,133,239,.35)",
+            }}>+ Add</button>
+          </div>
+        </div>
+
+        <button onClick={() => setPage("comment")} style={{
+          width: "100%", padding: 17, borderRadius: 16, border: "none",
+          background: "linear-gradient(135deg,#2b85ef 0%,#1060c8 100%)",
+          color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: font,
+          boxShadow: "0 8px 28px rgba(43,133,239,.42)",
+          display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
+          animation: "fadeUp .5s .18s ease both",
+        }}>
+          <span style={{ fontSize: 18 }}>💬</span>
+          Open Comment Page
+          {authState === "connected" && <span style={{ fontSize: 11, fontWeight: 500, opacity: .7, background: "rgba(255,255,255,.15)", padding: "3px 9px", borderRadius: 20 }}>✓ Account linked</span>}
+          <span style={{ opacity: .6, fontWeight: 400 }}>→</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  const isRunning = status === "running";
+  const isDone    = status === "done";
+
+  return (
+    <div style={{ minHeight: "100vh", background: "linear-gradient(160deg,#deeeff 0%,#edf4ff 40%,#e6efff 100%)", fontFamily: font, padding: "28px 20px" }}>
+      <div style={{ maxWidth: 840, margin: "0 auto" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+          <button onClick={goBack} style={{ display: "flex", alignItems: "center", gap: 6, background: "#fff", border: "1.5px solid #e4effe", borderRadius: 11, padding: "8px 16px", color: "#2b85ef", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: font }}>← Back</button>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#0a1f45" }}>Comment Agent</div>
+            <div style={{ fontSize: 11, color: "#7ab0d8", fontWeight: 500 }}>{channels.length} channels queued</div>
+          </div>
+          {authState === "connected"
+            ? <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                {userInfo?.picture && <img src={userInfo.picture} alt="" style={{ width: 28, height: 28, borderRadius: "50%", border: "2px solid #b8e0ff" }} />}
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#18a060", background: "#e8fff4", padding: "5px 12px", borderRadius: 20, border: "1.5px solid #96e8c0" }}>✓ {userInfo?.name?.split(" ")[0] || "Connected"}</span>
+              </div>
+            : <button onClick={goBack} style={{ fontSize: 12, fontWeight: 700, color: "#e08020", background: "#fff8e8", padding: "6px 13px", borderRadius: 20, border: "1.5px solid #f0d090", cursor: "pointer", fontFamily: font }}>⚠ Login required</button>
+          }
+        </div>
+
+        {authState !== "connected" && (
+          <div style={{ ...card, marginBottom: 14, borderColor: "#f5d090", background: "#fffbe8" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span style={{ fontSize: 22 }}>⚠️</span>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#8a5010", marginBottom: 3 }}>YouTube account not connected</div>
+                <div style={{ fontSize: 12, color: "#b07030" }}>Go back and connect your Google account first.</div>
+              </div>
+              <button onClick={goBack} style={{ marginLeft: "auto", padding: "8px 16px", borderRadius: 10, border: "none", background: "#f5a030", color: "#fff", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: font, flexShrink: 0 }}>Connect →</button>
+            </div>
+          </div>
+        )}
+
+        <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 14, marginBottom: 14 }}>
+          <div style={card}>
+            <div style={labelStyle}>Your Comment</div>
+            <textarea value={commentText} onChange={e => setComment(e.target.value)}
+              placeholder="Write your comment here. The agent will auto-generate a unique variation for each channel…"
+              disabled={isRunning}
+              style={{ width: "100%", minHeight: 140, padding: "13px 14px", borderRadius: 12, border: "1.5px solid #e4effe", outline: "none", resize: "vertical", fontSize: 14, color: "#0a1f45", fontFamily: font, lineHeight: 1.7, background: "#f4f9ff" }}
+            />
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}>
+              <span style={{ fontSize: 11, color: "#c0d8f0" }}>{commentText.length} chars</span>
+              <span style={{ fontSize: 11, color: "#a0c4e0", fontWeight: 500 }}>→ {channels.length} unique variations</span>
+            </div>
+          </div>
+
+          <div style={card}>
+            <div style={labelStyle}>Target Channels</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 7, maxHeight: 195, overflowY: "auto" }}>
+              {channels.map((ch, i) => {
+                const done    = results.find(r => r.youtubeId === ch.youtubeId);
+                const failed  = agentLog.some(l => l.msg.includes(ch.name) && l.type === "error");
+                return (
+                  <div key={ch.id} style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 11px", borderRadius: 11, background: done ? "#f0fff8" : failed ? "#fff4f4" : "#f4f9ff", border: `1.5px solid ${done ? "#96e8c0" : failed ? "#f5c0c0" : "#e4effe"}`, transition: "all .3s" }}>
+                    <div style={{ width: 28, height: 28, borderRadius: 8, flexShrink: 0, background: `hsl(${(i * 53) % 360},65%,91%)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 800, color: `hsl(${(i * 53) % 360},50%,32%)` }}>{ch.name[0]}</div>
+                    <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#0a1f45" }}>{ch.name}</span>
+                    {done ? <span style={{ fontSize: 11, fontWeight: 700, color: "#18a060" }}>✓ Sent</span>
+                     : failed ? <span style={{ fontSize: 11, fontWeight: 700, color: "#c03030" }}>✗ Failed</span>
+                     : <span style={{ fontSize: 11, color: "#c0d8f0", fontWeight: 500 }}>queued</span>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <button onClick={runAgent}
+          disabled={isRunning || !commentText.trim() || authState !== "connected"}
+          style={{
+            width: "100%", padding: 17, borderRadius: 16, border: "none",
+            background: isDone ? "linear-gradient(135deg,#18a060,#0e7044)" : isRunning ? "linear-gradient(135deg,#78b0e8,#5090d0)" : authState !== "connected" ? "#c8ddf5" : commentText.trim() ? "linear-gradient(135deg,#2b85ef,#1060c8)" : "#c8ddf5",
+            color: "#fff", fontSize: 15, fontWeight: 800,
+            cursor: (isRunning || !commentText.trim() || authState !== "connected") ? "not-allowed" : "pointer",
+            fontFamily: font, display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
+            boxShadow: (commentText.trim() && !isRunning && authState === "connected") ? "0 8px 28px rgba(43,133,239,.4)" : "none",
+            marginBottom: 14,
+          }}>
+          {isRunning
+            ? <><span style={{ width: 17, height: 17, border: "2.5px solid rgba(255,255,255,.3)", borderTopColor: "#fff", borderRadius: "50%", display: "inline-block", animation: "spin .7s linear infinite" }} /> Generating & Posting…</>
+            : isDone ? `✓ Done — ${results.length}/${channels.length} channels commented`
+            : authState !== "connected" ? "⚠ Connect YouTube account first"
+            : "▶ Run Comment Agent"}
+        </button>
+
+        {agentLog.length > 0 && (
+          <div style={{ background: "#0c1c38", borderRadius: 16, padding: "18px 20px", border: "1.5px solid rgba(43,133,239,.18)", marginBottom: 14 }}>
+            <div style={{ ...labelStyle, color: "#3878c0", marginBottom: 11 }}>Agent Log</div>
+            <div ref={logRef} style={{ maxHeight: 190, overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }}>
+              {agentLog.map((l, i) => (
+                <div key={i} style={{ display: "flex", gap: 12, fontSize: 12, fontFamily: mono, color: l.type === "success" ? "#4ade80" : l.type === "system" ? "#60a8f0" : l.type === "warn" ? "#f5c060" : l.type === "error" ? "#f87171" : "#6898c0" }}>
+                  <span style={{ color: "#253860", flexShrink: 0 }}>{l.t}</span>
+                  <span>{l.msg}</span>
+                </div>
+              ))}
+              {isRunning && <span style={{ fontSize: 13, fontFamily: mono, color: "#253860", animation: "blink 1s infinite" }}>█</span>}
+            </div>
+          </div>
+        )}
+
+        {results.length > 0 && (
+          <div style={{ ...card, borderColor: "#c0e8d4" }}>
+            <div style={{ ...labelStyle, color: "#18a060", marginBottom: 14 }}>✓ Posted — {results.length}/{channels.length} channels</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {results.map((r, i) => (
+                <div key={i} style={{ padding: "12px 15px", borderRadius: 13, background: "#f2fff9", border: "1.5px solid #b8f0d4" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 5 }}>
+                    <div>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: "#0a1f45" }}>{r.channel}</span>
+                      {r.videoTitle && <div style={{ fontSize: 11, color: "#6aa88a", marginTop: 2 }}>↳ {r.videoTitle.slice(0, 60)}{r.videoTitle.length > 60 ? "…" : ""}</div>}
+                    </div>
+                    <div style={{ display: "flex", gap: 6, flexShrink: 0, marginLeft: 10 }}>
+                      {r.videoId && <a href={`https://youtube.com/watch?v=${r.videoId}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: "#2b85ef", background: "#e6f1ff", padding: "3px 9px", borderRadius: 7, textDecoration: "none", fontWeight: 600 }}>View ↗</a>}
+                      <span style={{ fontSize: 11, fontWeight: 700, color: "#18a060" }}>✓ Sent</span>
+                    </div>
+                  </div>
+                  <div style={{ fontSize: 13, color: "#3a7055", lineHeight: 1.55, fontStyle: "italic" }}>"{r.comment}"</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
