@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERP Analyzer Pro — Free Competitor Analysis Tool</title>
+<meta name="description" content="Free SEO competitor analysis tool. Analyze competitor pages, score your content, find gaps, and get smart suggestions — no API cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   ROOT & RESET
+════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e27;
+  --bg-gradient:linear-gradient(135deg, #0a0e27 0%, #1a1535 50%, #0f1729 100%);
+  --surf:#12162e;
+  --surf2:#1a1f3a;
+  --surf3:#222847;
+  --border:#2d3354;
+  --border2:#3a4166;
+  --orange:#ff6b35;
+  --coral:#ff8c42;
+  --pink:#ff1b8d;
+  --magenta:#e63946;
+  --teal:#00d4aa;
+  --cyan:#06ffa5;
+  --purple:#8b5cf6;
+  --violet:#a78bfa;
+  --amber:#fbbf24;
+  --red:#ef4444;
+  --text:#f5f5ff;
+  --muted:#a8a8c8;
+  --card:#12162e;
+  --radius:18px;
+  --shadow:0 8px 32px rgba(0,0,0,0.3);
+  --glow:0 0 40px rgba(255,107,53,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);
+  background-image:
+    radial-gradient(at 20% 30%, rgba(255,107,53,0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(139,92,246,0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(0,212,170,0.05) 0px, transparent 50%);
+  color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;line-height:1.65}
+h1,h2,h3,h4{font-family:'Lexend',sans-serif;font-weight:700;letter-spacing:-.02em}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{cursor:pointer;font-family:'DM Sans',sans-serif}
+input,textarea{font-family:'DM Sans',sans-serif}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--surf)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ════════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════════ */
+.app{max-width:1060px;margin:0 auto;padding:0 1.25rem 4rem}
+
+/* ════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════ */
+.header{text-align:center;padding:3.5rem 0 2.5rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg, rgba(255,107,53,.12), rgba(255,27,141,.08));
+  border:1px solid rgba(255,107,53,.25);
+  color:#ffb088;padding:.35rem 1.1rem;border-radius:100px;
+  font-size:.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:.03em;
+  margin-bottom:1.25rem;box-shadow:0 4px 16px rgba(255,107,53,.15)}
+.badge-dot{width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg, var(--teal), var(--cyan));
+  display:inline-block;animation:pulse 2.5s infinite;box-shadow:0 0 12px var(--cyan)}
+.header h1{font-size:3.5rem;font-weight:800;letter-spacing:-.05em;line-height:1.05;
+  background:linear-gradient(135deg, #fff 0%, var(--coral) 25%, var(--pink) 50%, var(--violet) 75%, var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;background-size:200% auto;
+  animation:gradientShift 8s ease infinite}
+.header p{color:var(--muted);margin-top:.75rem;font-size:1.05rem;font-weight:400;letter-spacing:.005em}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:600px){.header h1{font-size:2.2rem}.header p{font-size:.9rem}}
+
+/* ════════════════════════════════════════════
+   PANELS / CARDS
+════════════════════════════════════════════ */
+.panel{background:linear-gradient(135deg, rgba(18,22,46,.9), rgba(26,31,58,.7));
+  backdrop-filter:blur(10px);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem;margin-bottom:1.25rem;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05)}
+.panel-title{display:flex;align-items:center;gap:.6rem;
+  font-family:'Lexend',sans-serif;font-size:.78rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-bottom:1.4rem}
+.panel-title::before{content:'';width:4px;height:18px;
+  background:linear-gradient(135deg, var(--orange), var(--pink));
+  border-radius:3px;display:inline-block;box-shadow:0 0 12px rgba(255,107,53,.4)}
+.panel-title.cyan::before{background:linear-gradient(135deg, var(--teal), var(--cyan))}
+.panel-title.green::before{background:linear-gradient(135deg, var(--teal), var(--cyan))}
+.panel-title.amber::before{background:linear-gradient(135deg, var(--amber), var(--coral))}
+.panel-title.red::before{background:linear-gradient(135deg, var(--red), var(--pink))}
+
+/* ════════════════════════════════════════════
+   FORM ELEMENTS
+════════════════════════════════════════════ */
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.72rem;font-family:'JetBrains Mono',monospace;
+  color:var(--muted);margin-bottom:.45rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500}
+.field input,.field textarea{width:100%;
+  background:linear-gradient(135deg, rgba(26,31,58,.6), rgba(34,40,71,.4));
+  backdrop-filter:blur(8px);border:1px solid var(--border);
+  color:var(--text);padding:.8rem 1.1rem;border-radius:14px;font-size:.92rem;
+  outline:none;transition:all .25s ease;font-family:'Inter',sans-serif}
+.field input:focus,.field textarea:focus{
+  border-color:var(--orange);
+  background:linear-gradient(135deg, rgba(26,31,58,.8), rgba(34,40,71,.6));
+  box-shadow:0 0 0 4px rgba(255,107,53,.12), 0 8px 24px rgba(255,107,53,.15)}
+.field input::placeholder,.field textarea::placeholder{color:#4a4a6a}
+.field textarea{resize:vertical;min-height:120px;line-height:1.6}
+
+.url-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:640px){.url-grid{grid-template-columns:1fr}}
+
+/* ════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════ */
+.btn-run{width:100%;padding:1.05rem 1.5rem;
+  background:linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, var(--magenta) 100%);
+  background-size:200% auto;border:none;color:#fff;font-size:1.08rem;
+  font-family:'Lexend',sans-serif;font-weight:700;border-radius:16px;
+  transition:all .3s ease;letter-spacing:.01em;margin-top:1rem;
+  box-shadow:0 8px 32px rgba(255,107,53,.35), 0 0 60px rgba(255,27,141,.2);
+  position:relative;overflow:hidden}
+.btn-run::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(135deg, transparent, rgba(255,255,255,.15), transparent);
+  transform:translateX(-100%);transition:transform .6s}
+.btn-run:hover{transform:translateY(-2px);
+  box-shadow:0 12px 48px rgba(255,107,53,.5), 0 0 80px rgba(255,27,141,.3);
+  background-position:100% 0}
+.btn-run:hover::before{transform:translateX(100%)}
+.btn-run:active{transform:translateY(0)}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ════════════════════════════════════════════
+   STATUS BAR
+════════════════════════════════════════════ */
+.status-bar{display:none;background:var(--surf2);border:1px solid var(--border);
+  border-radius:10px;padding:.7rem 1.1rem;align-items:center;gap:.75rem;
+  font-size:.84rem;color:var(--muted);margin:.75rem 0}
+.status-bar.show{display:flex}
+.spinner{width:15px;height:15px;border:2px solid var(--border2);
+  border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;flex-shrink:0}
+.progress-wrap{height:4px;background:var(--border);border-radius:2px;margin:.5rem 0;overflow:hidden;display:none}
+.progress-wrap.show{display:block}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));
+  border-radius:2px;width:0;transition:width .3s ease}
+
+/* ════════════════════════════════════════════
+   RESULTS AREA
+════════════════════════════════════════════ */
+.results{display:none}
+.results.show{display:block;animation:fadeUp .4s ease}
+
+/* ════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════ */
+.tab-bar{display:flex;
+  background:linear-gradient(135deg, rgba(18,22,46,.8), rgba(26,31,58,.6));
+  backdrop-filter:blur(10px);border:1px solid var(--border);
+  border-radius:var(--radius);padding:6px;gap:4px;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{background:transparent;border:none;color:var(--muted);
+  font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;
+  padding:10px 22px;border-radius:12px;white-space:nowrap;
+  transition:all .25s ease;letter-spacing:-.005em}
+.tab-btn:hover{color:var(--text);background:rgba(255,107,53,.08)}
+.tab-btn.active{
+  background:linear-gradient(135deg, var(--orange), var(--pink));
+  color:#fff;font-weight:700;
+  box-shadow:0 6px 20px rgba(255,107,53,.35), 0 0 40px rgba(255,27,141,.2)}
+.tab-content{display:none;animation:fadeUp .35s ease;padding-top:1.5rem}
+.tab-content.show{display:block}
+
+/* ════════════════════════════════════════════
+   STAT CARDS
+════════════════════════════════════════════ */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.75rem}
+.stat-card{
+  background:linear-gradient(135deg, rgba(18,22,46,.85), rgba(26,31,58,.6));
+  backdrop-filter:blur(10px);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem 1.4rem;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:all .3s ease;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg, var(--orange), var(--pink), var(--teal));
+  opacity:.6}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--border2);
+  box-shadow:0 12px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08)}
+.stat-card .label{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;font-weight:500}
+.stat-card .value{font-size:1.75rem;font-family:'Lexend',sans-serif;font-weight:800;line-height:1.1}
+.stat-card .sub{font-size:.76rem;color:var(--muted);margin-top:.3rem}
+.v-purple{color:var(--violet)}
+.v-cyan{color:var(--cyan)}
+.v-green{color:var(--teal)}
+.v-amber{color:var(--coral)}
+.v-red{color:var(--pink)}
+
+/* ════════════════════════════════════════════
+   SCORE BREAKDOWN GRID
+════════════════════════════════════════════ */
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.75rem}
+@media(max-width:580px){.breakdown-grid{grid-template-columns:1fr}}
+.breakdown-item{
+  background:linear-gradient(135deg, rgba(18,22,46,.85), rgba(26,31,58,.6));
+  backdrop-filter:blur(10px);border:1px solid var(--border);
+  border-radius:16px;padding:1.15rem 1.25rem;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:all .25s ease}
+.breakdown-item:hover{border-color:var(--border2);transform:translateY(-2px)}
+.breakdown-item .dim-label{font-size:.73rem;font-family:'JetBrains Mono',monospace;
+  color:var(--muted);margin-bottom:.55rem;display:flex;justify-content:space-between;font-weight:500}
+.breakdown-item .dim-score{font-size:1rem;font-family:'Lexend',sans-serif;font-weight:800}
+.dim-bar{height:6px;background:rgba(45,51,84,.6);border-radius:4px;overflow:hidden;margin:.35rem 0 .5rem;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.dim-bar-fill{height:100%;border-radius:4px;transition:width .6s ease;
+  background:linear-gradient(90deg, var(--orange), var(--pink));
+  box-shadow:0 0 12px rgba(255,107,53,.4)}
+.dim-msg{font-size:.72rem;color:var(--muted);line-height:1.5}
+
+/* ════════════════════════════════════════════
+   COMPETITOR CARDS
+════════════════════════════════════════════ */
+.comp-card{background:var(--surf);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;margin-bottom:.75rem;
+  transition:border-color .2s}
+.comp-card:hover{border-color:var(--border2)}
+.comp-header{display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:.7rem;gap:.75rem}
+.comp-info{flex:1;min-width:0}
+.comp-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700}
+.comp-url{font-size:.68rem;font-family:'DM Mono',monospace;color:var(--muted);
+  margin-top:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:400px}
+.comp-score-badge{flex-shrink:0;padding:.28rem .75rem;border-radius:100px;
+  font-size:.72rem;font-family:'DM Mono',monospace;font-weight:700;white-space:nowrap}
+.comp-meta{display:flex;flex-wrap:wrap;gap:1rem;font-size:.73rem;
+  font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:.7rem}
+.comp-h2s{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.comp-h2-tag{background:var(--surf2);border:1px solid var(--border);color:var(--muted);
+  padding:.15rem .5rem;border-radius:5px;font-size:.68rem;font-family:'DM Mono',monospace}
+.score-bars-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.7rem}
+@media(max-width:520px){.score-bars-grid{grid-template-columns:1fr}}
+.score-bar-item{background:var(--surf2);border-radius:7px;padding:.5rem .75rem}
+.score-bar-item .sb-header{display:flex;justify-content:space-between;
+  font-size:.7rem;margin-bottom:.28rem}
+.score-bar-item .sb-label{font-family:'DM Mono',monospace;color:var(--muted)}
+.score-bar-item .sb-val{font-weight:700}
+.sb-bar{height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.sb-bar-fill{height:100%;border-radius:2px}
+
+/* ════════════════════════════════════════════
+   KEYWORD TABLE
+════════════════════════════════════════════ */
+.term-list{display:flex;flex-direction:column;gap:.35rem}
+.term-item{background:var(--surf);border:1px solid var(--border);
+  border-radius:8px;padding:.6rem 1rem}
+.term-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.term-word{font-family:'DM Mono',monospace;font-size:.84rem;color:var(--text)}
+.term-level{font-size:.68rem;font-family:'DM Mono',monospace;font-weight:600}
+.term-pbar{height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.term-fill{height:100%;border-radius:2px}
+
+.density-list{display:flex;flex-direction:column;gap:.4rem}
+.density-item{background:var(--surf);border:1px solid var(--border);
+  border-radius:8px;padding:.65rem 1rem;
+  display:flex;justify-content:space-between;align-items:center}
+.density-domain{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--muted)}
+.density-val{font-weight:700;font-size:.88rem}
+
+/* ════════════════════════════════════════════
+   GAP ANALYSIS
+════════════════════════════════════════════ */
+.gap-list{display:flex;flex-direction:column;gap:.4rem}
+.gap-item{background:var(--surf);border:1px solid var(--border);border-radius:8px;
+  padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.gap-term{font-family:'DM Mono',monospace;font-size:.83rem;color:var(--text)}
+.gap-sub{font-size:.7rem;color:var(--muted);margin-top:.2rem}
+.gap-prio{font-size:.7rem;font-family:'DM Mono',monospace;font-weight:700;flex-shrink:0}
+
+.missing-terms-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+.missing-term{background:var(--surf);border:1px solid rgba(245,200,66,.2);
+  color:var(--amber);padding:.25rem .65rem;border-radius:6px;
+  font-size:.74rem;font-family:'DM Mono',monospace}
+
+.feat-item{background:rgba(232,100,74,.05);border:1px solid rgba(232,100,74,.2);
+  border-radius:10px;padding:.85rem 1.1rem;margin-bottom:.45rem;
+  display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.feat-info .feat-name{font-weight:600;font-size:.88rem}
+.feat-info .feat-desc{font-size:.73rem;color:var(--muted);margin-top:.2rem}
+.feat-count{font-size:.7rem;font-family:'DM Mono',monospace;color:var(--red);
+  font-weight:600;white-space:nowrap;flex-shrink:0}
+
+/* ════════════════════════════════════════════
+   SUGGESTIONS
+════════════════════════════════════════════ */
+.grade-box{background:linear-gradient(135deg,rgba(124,106,247,.07),rgba(13,217,211,.04));
+  border:1px solid rgba(124,106,247,.22);border-radius:16px;padding:1.5rem 1.75rem;
+  display:flex;align-items:center;gap:1.5rem;margin-bottom:1.75rem}
+.grade-letter{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;
+  line-height:1;min-width:56px;text-align:center}
+.grade-info .grade-msg{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.grade-info .grade-sub{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+.sug-card{border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:.75rem;animation:fadeUp .3s ease both}
+.sug-header{display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:.5rem;gap:.75rem}
+.sug-meta{flex:1;min-width:0}
+.sug-priority{font-size:.67rem;font-family:'DM Mono',monospace;font-weight:700;
+  letter-spacing:.06em;margin-bottom:.25rem}
+.sug-title{font-family:'Syne',sans-serif;font-size:.94rem;font-weight:700;
+  color:var(--text);line-height:1.3}
+.sug-impact{background:rgba(10,191,136,.1);border:1px solid rgba(10,191,136,.22);
+  color:var(--green);padding:.22rem .65rem;border-radius:100px;
+  font-size:.68rem;font-family:'DM Mono',monospace;font-weight:600;
+  white-space:nowrap;flex-shrink:0}
+.sug-detail{font-size:.81rem;color:var(--muted);line-height:1.65}
+
+/* ════════════════════════════════════════════
+   ERROR / SUCCESS BOXES
+════════════════════════════════════════════ */
+.error-box{background:rgba(232,100,74,.08);border:1px solid rgba(232,100,74,.3);
+  border-radius:10px;padding:1rem 1.25rem;color:var(--red);font-size:.85rem;
+  margin:.75rem 0;display:none}
+.error-box.show{display:block}
+.success-box{background:rgba(10,191,136,.08);border:1px solid rgba(10,191,136,.25);
+  border-radius:10px;padding:.9rem 1.1rem;color:var(--green);font-size:.84rem}
+.info-box{background:rgba(124,106,247,.07);border:1px solid rgba(124,106,247,.22);
+  border-radius:10px;padding:1rem 1.25rem;font-size:.84rem;color:var(--muted)}
+
+/* ════════════════════════════════════════════
+   SECTION HEADINGS inside results
+════════════════════════════════════════════ */
+.section-title{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;margin-top:1.5rem}
+.section-title h3{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;color:var(--text)}
+.section-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* ════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════ */
+.footer{text-align:center;padding:2rem 0;font-size:.75rem;color:var(--muted);border-top:1px solid var(--border);margin-top:3rem}
+.footer span{font-family:'DM Mono',monospace}
+
+/* ════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════ */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════════════
+   DIVIDER
+════════════════════════════════════════════ */
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ─── HEADER ─────────────────────────────── -->
+<div class="header">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    FREE TOOL &nbsp;·&nbsp; NO API COST &nbsp;·&nbsp; WEB SCRAPING + NLP
+  </div>
+  <h1>SERP Analyzer Pro</h1>
+  <p>Competitor analysis &nbsp;·&nbsp; Keyword scoring &nbsp;·&nbsp; Gap detection &nbsp;·&nbsp; Smart suggestions</p>
+</div>
+
+<!-- ─── INPUT ──────────────────────────────── -->
+<div class="panel">
+  <div class="panel-title">Analysis Target</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="field">
+      <label>Target Keyword</label>
+      <input type="text" id="keyword" placeholder='e.g.  "cloud hosting"  /  "seo tools"  /  "crm software"' />
+    </div>
+    <div style="display:flex;align-items:flex-end;padding-bottom:.9rem">
+      <div class="info-box" style="padding:.65rem .9rem;font-size:.78rem;margin:0;width:100%">
+        💡 <strong style="color:var(--green)">Free & private</strong> — scrapes URLs via proxy, analyzes with NLP. No AI API used.
+      </div>
+    </div>
+  </div>
+  <div class="field">
+    <label>Your Content (optional — paste your page text to get a score)</label>
+    <textarea id="myContent" placeholder="Paste your current page content here. Use # for H1, ## for H2, ### for H3 headings.&#10;Leave blank to only analyze competitors.&#10;&#10;The tool will score your content against each competitor and show exactly what to add or fix."></textarea>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-title cyan">Competitor URLs (up to 5)</div>
+  <div class="url-grid" id="urlGrid">
+    <div class="field"><label>Competitor URL 1</label><input type="url" class="comp-url" placeholder="https://competitor1.com/keyword-page" /></div>
+    <div class="field"><label>Competitor URL 2</label><input type="url" class="comp-url" placeholder="https://competitor2.com/keyword-page" /></div>
+    <div class="field"><label>Competitor URL 3</label><input type="url" class="comp-url" placeholder="https://competitor3.com/keyword-page" /></div>
+    <div class="field"><label>Competitor URL 4</label><input type="url" class="comp-url" placeholder="https://competitor4.com/keyword-page" /></div>
+    <div class="field" style="grid-column:1"><label>Competitor URL 5</label><input type="url" class="comp-url" placeholder="https://competitor5.com/keyword-page" /></div>
+  </div>
+  <div class="error-box" id="errorBox"></div>
+  <div class="progress-wrap" id="progressWrap"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="status-bar" id="statusBar"><div class="spinner"></div><span id="statusText">Analyzing...</span></div>
+  <button class="btn-run" id="runBtn" onclick="runAnalysis()">🔬 Run Competitor Analysis</button>
+</div>
+
+<!-- ─── RESULTS ─────────────────────────────── -->
+<div class="results" id="results">
+  <div class="divider"></div>
+  <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1.25rem;
+    background:linear-gradient(135deg,#eeeeff,#a89dff);-webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;background-clip:text">Analysis Results</div>
+
+  <!-- Tabs -->
+  <div class="tab-bar" id="tabBar"></div>
+
+  <!-- Tab panels -->
+  <div id="tabPanels"></div>
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────── -->
+<div class="footer">
+  <p>SERP Analyzer Pro &nbsp;·&nbsp; <span>Free · No API · No Login · No Data Stored</span></p>
+  <p style="margin-top:.4rem">Works by scraping competitor pages via public CORS proxies · Some sites may block scraping</p>
+</div>
+
+</div><!-- .app -->
+
+<script>
+// ════════════════════════════════════════════════════════════════
+//  CONSTANTS
+// ════════════════════════════════════════════════════════════════
+
+const STOPWORDS = new Set([
+  'a','an','the','and','or','but','in','on','at','to','for','of','with',
+  'by','from','is','it','its','this','that','these','those','are','was',
+  'were','been','be','have','has','had','do','does','did','will','would',
+  'could','should','may','might','can','not','no','nor','so','yet','both',
+  'either','neither','each','every','all','any','few','more','most','other',
+  'some','such','than','too','very','just','about','above','after','again',
+  'against','also','am','as','because','before','being','between','during',
+  'further','here','how','if','into','our','out','own','same','then','there',
+  'they','through','under','until','up','us','we','what','when','where',
+  'which','while','who','whom','why','your','you','he','she','him','her',
+  'his','their','them','i','me','my','ours','yours','get','got','use','used',
+  'make','made','take','come','see','know','think','look','want','give',
+  'find','tell','ask','work','seem','feel','try','leave','call','keep',
+  'let','show','said','like','even','back','way','say','time','life','year',
+  'place','still','home','never','good','well','new','many','first','last',
+  'long','great','little','own','right','big','high','different','small',
+  'large','next','early','real','best','free','true','public','private',
+  's','t','re','ll','ve','d','m','e','g','also','however','therefore','thus',
+  'hence','moreover','furthermore','although','though','despite','since',
+  'unless','whether','whereas','using','help','need','one','two','three',
+  'click','read','learn','start','page','site','web','www','com','org',
+  'net','io','http','https','over','into','after','old','day','new',
+  'can','used','make','here','just','also','now','only','than','then',
+  'them','they','there','these','where','which','while','those','every',
+  'each','both','been','does','have','from','will','with','about','when',
+]);
+
+// CORS Proxies (try in order)
+const PROXIES = [
+  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+  url => `https://thingproxy.freeboard.io/fetch/${url}`,
+];
+
+// ════════════════════════════════════════════════════════════════
+//  NLP UTILITIES
+// ════════════════════════════════════════════════════════════════
+
+function tokenize(text) {
+  return text.toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length > 3 && !STOPWORDS.has(w) && isNaN(w));
+}
+
+function kwDensity(text, kw) {
+  if (!text || !kw) return 0;
+  const words = text.toLowerCase().split(/\s+/);
+  const kwL   = kw.toLowerCase();
+  const kwParts = kwL.split(/\s+/);
+  let count;
+  if (kwParts.length === 1) {
+    count = words.filter(w => w.replace(/[^a-z0-9]/g,'') === kwL).length;
+  } else {
+    count = (text.toLowerCase().match(new RegExp(kwL.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'g')) || []).length;
+  }
+  return words.length > 0 ? (count / words.length) * 100 : 0;
+}
+
+function topTermsTFIDF(texts, n = 25) {
+  const docTFs = texts.map(t => {
+    const freq = {};
+    tokenize(t).forEach(w => { freq[w] = (freq[w]||0) + 1; });
+    return freq;
+  });
+  const nDocs = texts.length;
+  const allTerms = new Set(docTFs.flatMap(tf => Object.keys(tf)));
+  const scores   = {};
+  allTerms.forEach(term => {
+    if (term.length < 4) return;
+    const df  = docTFs.filter(tf => (tf[term]||0) > 0).length;
+    if (!df) return;
+    const idf    = Math.log((1 + nDocs) / (1 + df)) + 1;
+    const avgTF  = docTFs.reduce((s, tf) => s + (tf[term]||0), 0) / nDocs;
+    scores[term] = avgTF * idf;
+  });
+  return Object.entries(scores)
+    .sort((a,b) => b[1]-a[1])
+    .slice(0, n);
+}
+
+function termCoverage(myText, compTerms) {
+  const myTokens = new Set(tokenize(myText));
+  const missing  = compTerms.filter(t => !myTokens.has(t));
+  const cov      = compTerms.length > 0 ? (compTerms.length - missing.length) / compTerms.length : 0;
+  return { cov, missing };
+}
+
+function headingGaps(myText, allH2s) {
+  const myLow = myText.toLowerCase();
+  const seen  = new Set();
+  const gaps = [], covered = [];
+  allH2s.forEach(h2 => {
+    const key = h2.toLowerCase().trim();
+    if (seen.has(key) || key.length < 5) return;
+    seen.add(key);
+    const tokens = tokenize(h2);
+    if (!tokens.length) return;
+    const matched = tokens.filter(t => myLow.includes(t)).length;
+    if (matched / tokens.length >= 0.45) covered.push(h2);
+    else gaps.push(h2);
+  });
+  return { gaps, covered };
+}
+
+// ════════════════════════════════════════════════════════════════
+//  WEB SCRAPING
+// ════════════════════════════════════════════════════════════════
+
+async function fetchViaProxy(url) {
+  for (const makeProxy of PROXIES) {
+    try {
+      const res = await fetch(makeProxy(url), { signal: AbortSignal.timeout(18000) });
+      if (res.ok) {
+        const html = await res.text();
+        if (html && html.length > 200) return html;
+      }
+    } catch(e) { /* try next */ }
+  }
+  throw new Error('Could not fetch page (site may block automated access)');
+}
+
+function extractPageData(html, url) {
+  const parser = new DOMParser();
+  const doc    = parser.parseFromString(html, 'text/html');
+
+  // Remove noise
+  ['script','style','nav','footer','header','aside','noscript','iframe','svg'].forEach(tag => {
+    doc.querySelectorAll(tag).forEach(el => el.remove());
+  });
+
+  const domain = (() => {
+    try { return new URL(url).hostname.replace('www.',''); } catch(e) { return url; }
+  })();
+
+  // Title & meta
+  const title    = doc.querySelector('title')?.textContent?.trim() || '';
+  const metaDesc = doc.querySelector('meta[name="description"]')?.content || '';
+
+  // Headings
+  const h1s = [...doc.querySelectorAll('h1')].map(h => h.textContent.trim()).filter(Boolean);
+  const h2s = [...doc.querySelectorAll('h2')].map(h => h.textContent.trim()).filter(Boolean);
+  const h3s = [...doc.querySelectorAll('h3')].map(h => h.textContent.trim()).filter(Boolean);
+
+  // Main content text
+  const mainEl = doc.querySelector('main,article,[class*="content"],[class*="post"],[class*="article"],[class*="entry"]') || doc.body;
+  const rawText = (mainEl?.textContent || '').replace(/\s+/g,' ').trim();
+  const wordCount = rawText.split(/\s+/).filter(Boolean).length;
+
+  // Images
+  const imgs   = [...doc.querySelectorAll('img')];
+  const imgAlt = imgs.filter(i => (i.alt||'').trim()).length;
+
+  // Links
+  const linkDomain = (() => { try { return new URL(url).hostname; } catch(e) { return ''; }})();
+  let intLinks = 0, extLinks = 0;
+  doc.querySelectorAll('a[href]').forEach(a => {
+    const href = a.href || '';
+    if (href.startsWith('http')) {
+      if (href.includes(linkDomain)) intLinks++; else extLinks++;
+    }
+  });
+
+  // Features
+  const textLow = rawText.toLowerCase();
+  const hasFaq   = !!(doc.querySelector('[class*="faq"],[itemtype*="FAQPage"]') ||
+                      textLow.includes('frequently asked') ||
+                      (textLow.split('?').length > 5 && (textLow.includes('faq') || textLow.includes('answer'))));
+  const hasTable = !!doc.querySelector('table');
+  const hasList  = !!(doc.querySelector('ul,ol'));
+
+  // Schema
+  const schema = [];
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+    try { const o=JSON.parse(s.textContent||'{}'); if(o['@type']) schema.push(o['@type']); } catch(e){}
+  });
+
+  return { url, domain, title, metaDesc, h1:h1s, h2:h2s, h3:h3s,
+           wordCount, text:rawText, images:imgs.length, imgAlt,
+           intLinks, extLinks, hasFaq, hasTable, hasList, schema, error:null };
+}
+
+// ════════════════════════════════════════════════════════════════
+//  SCORING ENGINE
+// ════════════════════════════════════════════════════════════════
+
+function scoreColor(s) {
+  return s>=78?'#0abf88':s>=58?'#f5c842':s>=38?'#e8644a':'#ff3b3b';
+}
+function scoreLabel(s) {
+  return s>=78?'Excellent':s>=58?'Good':s>=38?'Needs Work':'Critical';
+}
+function scoreGrade(s) {
+  return s>=80?'A':s>=65?'B':s>=50?'C':s>=35?'D':'F';
+}
+function prioColor(p) {
+  return p==='High'?'#e8644a':p==='Medium'?'#f5c842':'#7a7a9a';
+}
+
+function scorePage(data, kw, avgWords, avgH2, topTerms) {
+  const text = data.text || '';
+  const s = {}, fb = {};
+
+  // 1. Length (0-20)
+  const wc    = data.wordCount || 0;
+  const ratio = avgWords > 0 ? wc/avgWords : 0;
+  if      (ratio>=1.0){ s.length=20; fb.length=['✅',`Great length! ${wc.toLocaleString()} words — at/above competitor avg (${Math.round(avgWords).toLocaleString()}).`]; }
+  else if (ratio>=0.80){ s.length=15; fb.length=['⚠️',`${wc.toLocaleString()} words. Add ~${Math.round(avgWords-wc).toLocaleString()} more words to match competitors.`]; }
+  else if (ratio>=0.60){ s.length=9;  fb.length=['❌',`Only ${wc.toLocaleString()} words. Competitors average ${Math.round(avgWords).toLocaleString()}. Expand significantly.`]; }
+  else if (wc>=300)    { s.length=5;  fb.length=['🚨',`Too short (${wc.toLocaleString()} words). Target ${Math.round(avgWords).toLocaleString()}+ words.`]; }
+  else                  { s.length=2;  fb.length=['🚨',`Very thin content (${wc.toLocaleString()} words). Rewrite with ${Math.round(avgWords).toLocaleString()}+ words.`]; }
+
+  // 2. Keyword Density (0-20)
+  const dens = kwDensity(text, kw);
+  if      (dens>=0.5&&dens<=2.0){ s.keyword=20; fb.keyword=['✅',`Ideal density ${dens.toFixed(2)}% — naturally optimized.`]; }
+  else if (dens>2.0&&dens<=3.5) { s.keyword=13; fb.keyword=['⚠️',`Slightly high (${dens.toFixed(2)}%). Aim for 0.5–2.0%.`]; }
+  else if (dens>=0.3&&dens<0.5) { s.keyword=11; fb.keyword=['⚠️',`Low density (${dens.toFixed(2)}%). Use "${kw}" more in headings and body.`]; }
+  else if (dens>3.5)             { s.keyword=5;  fb.keyword=['🚨',`Keyword stuffing (${dens.toFixed(2)}%)! Reduce now.`]; }
+  else if (dens>=0.05)           { s.keyword=6;  fb.keyword=['❌',`Keyword barely present (${dens.toFixed(2)}%). Include in H1, intro, and headings.`]; }
+  else                            { s.keyword=2;  fb.keyword=['🚨',`Target keyword "${kw}" NOT FOUND. Critical issue!`]; }
+
+  // 3. Structure (0-20)
+  const h1n=data.h1.length, h2n=data.h2.length, h3n=data.h3.length;
+  let ss=0; const issues=[];
+  if      (h1n===1)  { ss+=5; }
+  else if (h1n===0)  { issues.push('No H1 — add one H1 with your keyword'); }
+  else               { ss+=2; issues.push(`${h1n} H1 tags — use exactly one`); }
+  const h2r = h2n/Math.max(avgH2,1);
+  if      (h2r>=1.0) { ss+=9; }
+  else if (h2r>=0.7) { ss+=6; issues.push(`Add ${Math.ceil(avgH2)-h2n} more H2 sections (avg: ${Math.round(avgH2)})`); }
+  else if (h2n>0)    { ss+=3; issues.push(`Only ${h2n} H2s — need ${Math.round(avgH2)}+ sections`); }
+  else               { issues.push('No H2 headings — add section structure'); }
+  if (h3n>0) { ss+=4; } else { issues.push('No H3 subheadings — add subsections'); }
+  if (data.title) ss+=2;
+  s.structure = Math.min(ss,20);
+  fb.structure = [ss>=18?'✅':ss>=10?'⚠️':'❌', issues.length? issues.join(' | '): `Well-structured: H1:${h1n} H2:${h2n} H3:${h3n}`];
+
+  // 4. Term Coverage (0-25)
+  const topWords = topTerms.slice(0,20).map(t=>t[0]);
+  const {cov, missing: missingT} = termCoverage(text, topWords);
+  s.terms = Math.min(Math.round(cov*25),25);
+  if      (cov>=0.80){ fb.terms=['✅',`Excellent topic coverage (${Math.round(cov*100)}%). Almost all key terms present.`]; }
+  else if (cov>=0.55){ fb.terms=['⚠️',`Partial coverage (${Math.round(cov*100)}%). Missing: ${missingT.slice(0,5).join(', ')}.`]; }
+  else               { fb.terms=['❌',`Low coverage (${Math.round(cov*100)}%). Add content on: ${missingT.slice(0,6).join(', ')}.`]; }
+
+  // 5. Features (0-10)
+  let fs=0; const fi=[];
+  if (data.hasList)  { fs+=3; } else { fi.push('bullet/numbered lists'); }
+  if (data.hasTable) { fs+=3; } else { fi.push('comparison/data tables'); }
+  if (data.hasFaq)   { fs+=4; } else { fi.push('FAQ section'); }
+  s.features = fs;
+  fb.features = [fs===10?'✅':'⚠️', fs===10?'Great — lists, tables, and FAQ present.':`Add: ${fi.join(' · ')}`];
+
+  // 6. Meta (0-5)
+  let ms=0, mi=[];
+  const kwL = kw.toLowerCase();
+  if (data.title && data.title.toLowerCase().includes(kwL))      { ms+=3; }
+  else if (data.title)   { ms+=1; mi.push('add keyword to title'); }
+  else                    { mi.push('no title tag found'); }
+  if (data.metaDesc && data.metaDesc.toLowerCase().includes(kwL)) { ms+=2; }
+  else if (data.metaDesc){ ms+=1; mi.push('add keyword to meta description'); }
+  else                    { mi.push('no meta description'); }
+  s.meta = ms;
+  fb.meta = [ms>=4?'✅':'⚠️', ms>=4?'Title and meta description optimized.':`Fix: ${mi.join(' · ')}`];
+
+  const total = Object.values(s).reduce((a,b)=>a+b,0);
+  return {...s, total:Math.min(total,100), feedback:fb};
+}
+
+function scoreCompetitor(data, kw, avgWords, avgH2) {
+  const text = data.text || '';
+  const s    = {};
+  const wc   = data.wordCount || 0;
+  s.length   = avgWords>0 ? Math.min(20, Math.round(Math.min(wc/avgWords,1.25)*20)) : 10;
+  const dens = kwDensity(text, kw);
+  s.keyword  = (dens>=0.5&&dens<=2.0)?20:(dens>=0.2&&dens<=3.5)?12:dens>0?6:2;
+  const h1n=data.h1.length,h2n=data.h2.length,h3n=data.h3.length;
+  const ss   = (h1n===1?5:h1n>0?2:0) + Math.min(9,Math.round(h2n/Math.max(avgH2,1)*9)) + (h3n>0?4:0) + (data.title?2:0);
+  s.structure= Math.min(ss,20);
+  s.features = (data.hasList?3:0)+(data.hasTable?3:0)+(data.hasFaq?4:0);
+  let ms=0;
+  if(data.title&&data.title.toLowerCase().includes(kw.toLowerCase()))ms+=3;
+  else if(data.title)ms+=1;
+  if(data.metaDesc&&data.metaDesc.toLowerCase().includes(kw.toLowerCase()))ms+=2;
+  else if(data.metaDesc)ms+=1;
+  s.meta = ms;
+  s.terms = Math.min(25, Math.round(Math.min(wc/Math.max(avgWords*0.8,400),1)*25));
+  s.total = Math.min(Object.entries(s).filter(([k])=>k!=='total').reduce((a,[,v])=>a+v,0),100);
+  return s;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  SUGGESTIONS ENGINE
+// ════════════════════════════════════════════════════════════════
+
+function buildSuggestions(myScores, myData, kw, topTerms, h2gaps, missingTerms, compList) {
+  const sug = [];
+  const avgWords = compList.reduce((s,c)=>s+(c.wordCount||0),0)/Math.max(compList.length,1);
+  const avgH2    = compList.reduce((s,c)=>s+c.h2.length,0)/Math.max(compList.length,1);
+
+  // Word count
+  if (myScores.length < 15) {
+    const needed = Math.round(avgWords - (myData.wordCount||0));
+    sug.push({ priority:'High', cat:'📝 Content Length',
+      title:`Add ${needed.toLocaleString()}+ words to your content`,
+      detail:`Your content: ${(myData.wordCount||0).toLocaleString()} words. Competitor average: ${Math.round(avgWords).toLocaleString()} words. Expand sections with examples, case studies, step-by-step guides, and data. Target ${Math.round(avgWords*1.1).toLocaleString()}+ words to outcompete.`,
+      impact:'+10–18 pts' });
+  }
+
+  // Keyword density
+  const dens = kwDensity(myData.text||'', kw);
+  if (dens < 0.5) {
+    sug.push({ priority:'High', cat:'🔑 Keyword Optimization',
+      title:`Use "${kw}" more naturally in content`,
+      detail:`Current density: ${dens.toFixed(2)}% (target: 0.5–2.0%). Add "${kw}" in: first 100 words, H2 headings, image alt text, last paragraph, meta title & description.`,
+      impact:'+8–15 pts' });
+  } else if (dens > 3.5) {
+    sug.push({ priority:'High', cat:'⚠️ Over-Optimization',
+      title:`Reduce keyword density (now ${dens.toFixed(1)}%)`,
+      detail:`Density over 3.5% triggers Google spam filters. Replace excess uses with synonyms and LSI keywords. Target 0.5–2.0%.`,
+      impact:'+5–10 pts' });
+  }
+
+  // Missing heading sections
+  if (h2gaps.length > 0) {
+    sug.push({ priority:'High', cat:'📑 Missing Content Sections',
+      title:`Add ${h2gaps.length} topic sections your competitors cover`,
+      detail:`Missing competitor H2 topics:\n${h2gaps.slice(0,6).map(g=>`→ ${g}`).join('\n')}${h2gaps.length>6?'\n→ (and more...)':''}\n\nCreate an H2 section for each with 150–250 words. This directly closes topical gaps between you and ranking pages.`,
+      impact:'+12–22 pts' });
+  }
+
+  // Missing terms
+  if (missingTerms.length > 4) {
+    sug.push({ priority:'Medium', cat:'🏷️ Missing Semantic Terms',
+      title:`Include ${missingTerms.length} key terms found in competitor content`,
+      detail:`These terms appear across competitor pages but not in yours:\n${missingTerms.slice(0,12).join(', ')}\n\nWeave these naturally into your content. They signal topical relevance to search engines.`,
+      impact:'+8–14 pts' });
+  }
+
+  // H1
+  const h1n = myData.h1.length;
+  if (h1n===0) {
+    sug.push({ priority:'High', cat:'🏗️ Missing H1 Heading',
+      title:'Add an H1 tag containing your target keyword',
+      detail:`Every page must have exactly one H1. Write: <h1>${kw.replace(/\b\w/g,l=>l.toUpperCase())} — [Your Unique Angle]</h1>. The H1 is the strongest on-page SEO signal.`,
+      impact:'+5–8 pts' });
+  } else if (h1n > 1) {
+    sug.push({ priority:'High', cat:'🏗️ Multiple H1 Tags',
+      title:`Reduce to exactly 1 H1 (currently: ${h1n})`,
+      detail:`Multiple H1 tags confuse Google about your page's primary topic. Keep one H1 with your keyword; convert others to H2 or H3.`,
+      impact:'+3–5 pts' });
+  }
+
+  // H2 count
+  const h2n = myData.h2.length;
+  if (h2n < Math.max(avgH2*0.7, 3)) {
+    sug.push({ priority:'Medium', cat:'📐 Add More Section Headings',
+      title:`Add ${Math.max(Math.ceil(avgH2)-h2n, 3)} more H2 headings`,
+      detail:`Your page has ${h2n} H2 sections. Competitors average ${Math.round(avgH2)}. Each H2 should cover a distinct subtopic. More sections = better scannability, higher dwell time, and more indexable content.`,
+      impact:'+4–8 pts' });
+  }
+
+  // FAQ
+  if (!myData.hasFaq) {
+    const withFaq = compList.filter(c=>c.hasFaq).length;
+    if (withFaq > 0) {
+      sug.push({ priority:'Medium', cat:'❓ FAQ Section',
+        title:'Add an FAQ section with 5–8 common questions',
+        detail:`${withFaq}/${compList.length} competitors have FAQ sections. FAQs help rank in "People Also Ask" boxes and featured snippets. Use FAQ Schema markup for best results.`,
+        impact:'+4–7 pts' });
+    }
+  }
+
+  // Table
+  if (!myData.hasTable) {
+    const withTable = compList.filter(c=>c.hasTable).length;
+    if (withTable >= 2) {
+      sug.push({ priority:'Medium', cat:'📊 Comparison Table',
+        title:'Add a structured data/comparison table',
+        detail:`${withTable}/${compList.length} competitors use tables. Tables improve scannability and engagement. Ideas: feature comparison, pricing, pros/cons, specifications, or data comparison.`,
+        impact:'+3–5 pts' });
+    }
+  }
+
+  // Title
+  const titleOk = myData.title && myData.title.toLowerCase().includes(kw.toLowerCase());
+  if (!titleOk) {
+    sug.push({ priority:'High', cat:'🏷️ Title Tag',
+      title:`Add "${kw}" to your page title`,
+      detail:`Current title: "${myData.title?.slice(0,60)||'Not found'}". Rewrite to: "${kw.replace(/\b\w/g,l=>l.toUpperCase())} — Complete Guide [2025]". Keep title 50–60 characters.`,
+      impact:'+3–6 pts' });
+  }
+
+  // Meta desc
+  const metaOk = myData.metaDesc && myData.metaDesc.toLowerCase().includes(kw.toLowerCase());
+  if (!metaOk) {
+    sug.push({ priority:'Medium', cat:'📄 Meta Description',
+      title:'Write a keyword-optimized meta description',
+      detail:`No optimized meta description found. Write 150–160 chars: include "${kw}", value proposition, and call-to-action. Example: "Looking for the best ${kw}? Our expert guide covers everything — start here →"`,
+      impact:'+2–4 pts' });
+  }
+
+  // Images
+  const avgImgs = compList.reduce((s,c)=>s+(c.images||0),0)/Math.max(compList.length,1);
+  if ((myData.images||0) < avgImgs*0.5 && avgImgs > 3) {
+    sug.push({ priority:'Low', cat:'🖼️ Visual Content',
+      title:`Add ${Math.round(avgImgs-(myData.images||0))} more images/visuals`,
+      detail:`Your page: ${myData.images||0} images. Competitors average: ${Math.round(avgImgs)}. Use original screenshots, infographics, or diagrams. Add keyword-rich alt text to every image.`,
+      impact:'+2–4 pts' });
+  }
+
+  // Internal links
+  if ((myData.intLinks||0) < 3) {
+    sug.push({ priority:'Low', cat:'🔗 Internal Linking',
+      title:'Add 5–10 internal links to related pages',
+      detail:`Internal links distribute page authority and help Google discover related content. Link to relevant articles, category pages with descriptive anchor text (not "click here").`,
+      impact:'+1–3 pts' });
+  }
+
+  // Schema
+  if (!myData.schema || myData.schema.length === 0) {
+    sug.push({ priority:'Low', cat:'🔧 Structured Data (Schema)',
+      title:'Implement JSON-LD Schema markup',
+      detail:`No Schema markup found. Add JSON-LD for: Article, FAQPage, HowTo, or BreadcrumbList. Schema helps Google understand your content and can unlock rich results in SERP.`,
+      impact:'+2–4 pts' });
+  }
+
+  const order = {High:0,Medium:1,Low:2};
+  return sug.sort((a,b) => order[a.priority]-order[b.priority]);
+}
+
+// ════════════════════════════════════════════════════════════════
+//  MY CONTENT PARSER
+// ════════════════════════════════════════════════════════════════
+
+function parseMyContent(text) {
+  const h1s = (text.match(/^#\s+(.+)$/mg)||[]).map(l=>l.replace(/^#\s+/,''));
+  const h2s = (text.match(/^##\s+(.+)$/mg)||[]).map(l=>l.replace(/^##\s+/,''));
+  const h3s = (text.match(/^###\s+(.+)$/mg)||[]).map(l=>l.replace(/^###\s+/,''));
+  return {
+    url:'Your Content', domain:'your-site.com', text, wordCount:text.split(/\s+/).filter(Boolean).length,
+    h1:h1s, h2:h2s, h3:h3s, title:'', metaDesc:'',
+    images:(text.match(/!\[/g)||[]).length,
+    imgAlt:0, intLinks:(text.match(/\]\(/g)||[]).length, extLinks:0,
+    hasFaq:/faq|frequently asked/i.test(text)||(text.split('?').length>4&&/answer|q:/i.test(text)),
+    hasTable:/\|\s*[-:]+\s*\|/.test(text)||(text.split('|').length>6),
+    hasList:/^\s*[-*•]\s+/m.test(text)||/^\s*\d+[.)]\s+/m.test(text),
+    schema:[], error:null
+  };
+}
+
+// ════════════════════════════════════════════════════════════════
+//  UI RENDERING HELPERS
+// ════════════════════════════════════════════════════════════════
+
+function barHtml(val, max, overrideColor) {
+  const pct = Math.min(val/max,1)*100;
+  const c   = overrideColor||(pct>=78?'#0abf88':pct>=55?'#f5c842':'#e8644a');
+  return `<div class="dim-bar"><div class="dim-bar-fill" style="width:${pct.toFixed(1)}%;background:${c}"></div></div>`;
+}
+
+function renderTabPanel(id, html) {
+  return `<div class="tab-content" id="${id}">${html}</div>`;
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  MAIN ANALYSIS
+// ════════════════════════════════════════════════════════════════
+
+async function runAnalysis() {
+  // Clear errors
+  showError('');
+
+  const kw       = document.getElementById('keyword').value.trim();
+  const myRaw    = document.getElementById('myContent').value.trim();
+  const compUrls = [...document.querySelectorAll('.comp-url')].map(i=>i.value.trim()).filter(Boolean);
+
+  if (!kw)            { showError('Please enter a target keyword.'); return; }
+  if (!compUrls.length){ showError('Please enter at least 1 competitor URL.'); return; }
+
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('progressWrap').classList.add('show');
+  document.getElementById('statusBar').classList.add('show');
+
+  const nTotal = compUrls.length + 1;
+  let step = 0;
+  function setStatus(msg) {
+    document.getElementById('statusText').textContent = msg;
+    document.getElementById('progressFill').style.width = `${(step/nTotal*100).toFixed(0)}%`;
+  }
+
+  // ── Scrape competitors ──
+  const allData = [];
+  for (let i = 0; i < compUrls.length; i++) {
+    setStatus(`Scraping competitor ${i+1}/${compUrls.length}: ${compUrls[i].slice(0,60)}…`);
+    try {
+      const html  = await fetchViaProxy(compUrls[i]);
+      const pdata = extractPageData(html, compUrls[i]);
+      allData.push(pdata);
+    } catch(e) {
+      allData.push({
+        url:compUrls[i],
+        domain: (() => { try { return new URL(compUrls[i]).hostname.replace('www.',''); } catch(_){return compUrls[i];} })(),
+        text:'', wordCount:0, h1:[], h2:[], h3:[],
+        title:'', metaDesc:'', images:0, imgAlt:0, intLinks:0, extLinks:0,
+        hasFaq:false, hasTable:false, hasList:false, schema:[], error:e.message
+      });
+    }
+    step++;
+  }
+
+  // ── Parse my content ──
+  let myData = null;
+  if (myRaw) {
+    setStatus('Analyzing your content…');
+    myData = parseMyContent(myRaw);
+  }
+  step++;
+  document.getElementById('progressFill').style.width = '100%';
+
+  // ── Hide status ──
+  setTimeout(() => {
+    document.getElementById('statusBar').classList.remove('show');
+    document.getElementById('progressWrap').classList.remove('show');
+    btn.disabled = false;
+  }, 400);
+
+  // ── Compute ──
+  const valid = allData.filter(d => !d.error);
+  if (!valid.length) {
+    showError('Could not scrape any of the provided URLs. Many large sites block automated access. Try different URLs or check your network.');
+    btn.disabled = false;
+    return;
+  }
+
+  const avgWords = valid.reduce((s,d)=>s+(d.wordCount||0),0)/valid.length;
+  const avgH2    = valid.reduce((s,d)=>s+d.h2.length,0)/valid.length;
+  const maxWords = Math.max(...valid.map(d=>d.wordCount||0));
+
+  const compTexts   = valid.filter(d=>d.text).map(d=>d.text);
+  const kwParts     = new Set(kw.toLowerCase().split(/\s+/));
+  const rawTerms    = topTermsTFIDF(compTexts, 28);
+  const topTerms    = rawTerms.filter(([t])=>!kwParts.has(t)).slice(0,25);
+
+  const allH2s = valid.flatMap(d=>d.h2);
+
+  // Score competitors
+  valid.forEach(d => { d._score = scoreCompetitor(d, kw, avgWords, avgH2); });
+  const avgCompScore = Math.round(valid.reduce((s,d)=>s+(d._score.total||0),0)/valid.length);
+  const bestComp     = valid.reduce((a,b)=>(a._score.total>b._score.total?a:b));
+
+  // Score my content
+  let myScores=null, h2gaps=[], missingTerms=[];
+  if (myData) {
+    myScores = scorePage(myData, kw, avgWords, avgH2, topTerms);
+    const topWords = topTerms.slice(0,20).map(t=>t[0]);
+    const {missing} = termCoverage(myData.text||'', topWords);
+    missingTerms = missing;
+    const {gaps} = headingGaps(myData.text||'', allH2s);
+    h2gaps = gaps;
+  }
+
+  // ── RENDER ──
+  renderResults({
+    kw, valid, allData, avgWords, avgH2, maxWords, avgCompScore, bestComp,
+    topTerms, allH2s, myData, myScores, h2gaps, missingTerms
+  });
+}
+
+// ════════════════════════════════════════════════════════════════
+//  RENDER RESULTS
+// ════════════════════════════════════════════════════════════════
+
+function renderResults(ctx) {
+  const {kw,valid,allData,avgWords,avgH2,maxWords,avgCompScore,bestComp,
+         topTerms,allH2s,myData,myScores,h2gaps,missingTerms} = ctx;
+
+  const tabs = myData
+    ? ['📊 Overview','🏆 Competitors','🔑 Keywords','🎯 Gap Analysis','💡 Smart Suggestions']
+    : ['📊 Overview','🏆 Competitors','🔑 Keywords'];
+
+  // Build tab bar
+  document.getElementById('tabBar').innerHTML = tabs.map((t,i)=>
+    `<button class="tab-btn${i===0?' active':''}" onclick="switchTab(${i})">${t}</button>`
+  ).join('');
+
+  // Build tab panels
+  const panels = [
+    renderOverview(ctx),
+    renderCompetitors(ctx),
+    renderKeywords(ctx),
+    ...(myData ? [renderGapAnalysis(ctx), renderSuggestions(ctx)] : [])
+  ];
+
+  document.getElementById('tabPanels').innerHTML = panels
+    .map((html,i) => `<div class="tab-content${i===0?' show':''}" id="panel${i}">${html}</div>`)
+    .join('');
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function switchTab(i) {
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-content').forEach((p,j) => p.classList.toggle('show',i===j));
+}
+
+// ── Overview Tab ────────────────────────────────────────────────
+function renderOverview({kw,valid,allData,avgWords,avgH2,maxWords,avgCompScore,myData,myScores}) {
+  let html = '';
+
+  // Stat cards
+  const n = myData ? 4 : 3;
+  const myDelta = myData ? (myScores.total - avgCompScore) : 0;
+  html += `<div class="stat-grid">
+    <div class="stat-card"><div class="label">Competitors Analyzed</div>
+      <div class="value v-purple">${valid.length}<span style="font-size:1rem">/${allData.length}</span></div>
+      <div class="sub">${allData.length-valid.length} failed to load</div></div>
+    <div class="stat-card"><div class="label">Avg Word Count</div>
+      <div class="value v-cyan">${Math.round(avgWords).toLocaleString()}</div>
+      <div class="sub">Max: ${maxWords.toLocaleString()} words</div></div>
+    <div class="stat-card"><div class="label">Avg Competitor Score</div>
+      <div class="value v-amber">${avgCompScore}/100</div>
+      <div class="sub">Best: ${bestComp?._score?.total||0}/100</div></div>
+    ${myData?`<div class="stat-card"><div class="label">Your Content Score</div>
+      <div class="value" style="color:${scoreColor(myScores.total)}">${myScores.total}/100</div>
+      <div class="sub" style="color:${myDelta>=0?'#0abf88':'#e8644a'}">${myDelta>=0?'↑':'↓'}${Math.abs(myDelta)} vs avg competitor</div></div>`:''}
+  </div>`;
+
+  // My Score Breakdown
+  if (myData && myScores) {
+    html += `<div class="section-title"><span class="section-dot" style="background:#7c6af7"></span><h3>Your Content Score Breakdown</h3></div>`;
+    const dims = [
+      ['Content Length','length',20],['Keyword Usage','keyword',20],
+      ['Page Structure','structure',20],['Topic Coverage','terms',25],
+      ['Content Features','features',10],['Meta & Technical','meta',5]
+    ];
+    html += `<div class="breakdown-grid">`;
+    dims.forEach(([label,key,maxV]) => {
+      const val = myScores[key]||0;
+      const pct = val/maxV;
+      const c   = pct>=0.78?'#0abf88':pct>=0.5?'#f5c842':'#e8644a';
+      const [emoji,msg] = myScores.feedback?.[key]||['⚪',''];
+      html += `<div class="breakdown-item">
+        <div class="dim-label">
+          <span>${label}</span>
+          <span class="dim-score" style="color:${c}">${val}<small style="font-size:.65rem;color:var(--muted)">/${maxV}</small></span>
+        </div>
+        ${barHtml(val,maxV)}
+        <div class="dim-msg">${emoji} ${(msg||'').slice(0,100)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Competitor snapshot
+  html += `<div class="section-title"><span class="section-dot" style="background:#0dd9d3"></span><h3>Competitor Snapshot</h3></div>`;
+  allData.forEach(d => {
+    if (d.error) {
+      html += `<div class="comp-card" style="border-color:rgba(232,100,74,.2)">
+        <div class="comp-header">
+          <div class="comp-info"><div class="comp-name">${d.domain}</div>
+            <div class="comp-url" style="color:var(--red)">⚠ ${d.error}</div></div>
+          <span style="color:var(--red);font-size:.72rem;font-family:'DM Mono',monospace;font-weight:700">FAILED</span>
+        </div></div>`;
+      return;
+    }
+    const sc = d._score?.total||0;
+    const sc_c = scoreColor(sc);
+    const feat = [d.hasFaq?'✅ FAQ':'',d.hasTable?'📊 Table':'',d.hasList?'📋 Lists':''].filter(Boolean).join(' ');
+    html += `<div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-info">
+          <div class="comp-name">${d.domain}</div>
+          <div class="comp-url">${d.url}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:.75rem">
+          <div class="comp-score-badge" style="background:rgba(${hexToRgb(sc_c)},.12);border:1px solid rgba(${hexToRgb(sc_c)},.3);color:${sc_c}">${sc}/100</div>
+          <div style="font-size:.68rem;color:${sc_c};font-family:'DM Mono',monospace;margin-top:.25rem">${scoreLabel(sc)}</div>
+        </div>
+      </div>
+      <div class="comp-meta">
+        <span>📝 ${(d.wordCount||0).toLocaleString()} words</span>
+        <span>📑 ${d.h2.length} H2s</span>
+        <span>🖼 ${d.images||0} imgs</span>
+        <span>🔗 ${d.intLinks||0} int.links</span>
+        ${feat?`<span>${feat}</span>`:''}
+      </div>
+      ${d.h2.length?`<div class="comp-h2s">${d.h2.slice(0,5).map(h=>`<span class="comp-h2-tag">${h}</span>`).join('')}${d.h2.length>5?`<span class="comp-h2-tag">+${d.h2.length-5} more</span>`:''}</div>`:''}
+    </div>`;
+  });
+  return html;
+}
+
+// ── Competitors Tab ─────────────────────────────────────────────
+function renderCompetitors({kw,valid,avgWords,avgH2}) {
+  let html = '';
+  valid.forEach(d => {
+    const sc   = d._score?.total||0;
+    const sc_c = scoreColor(sc);
+    const dens = kwDensity(d.text||'',kw);
+    const dens_c = (dens>=0.5&&dens<=2.0)?'#0abf88':dens>0?'#f5c842':'#e8644a';
+    const dims = [['Length','length',20],['Keyword','keyword',20],['Structure','structure',20],['Terms','terms',25],['Features','features',10],['Meta','meta',5]];
+
+    html += `<div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-info">
+          <div class="comp-name">🌐 ${d.domain}</div>
+          <div class="comp-url">${d.url}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:.75rem">
+          <div class="comp-score-badge" style="background:rgba(${hexToRgb(sc_c)},.12);border:1px solid rgba(${hexToRgb(sc_c)},.3);color:${sc_c}">${sc}/100</div>
+          <div style="font-size:.68rem;color:${sc_c};font-family:'DM Mono',monospace;margin-top:.25rem">${scoreLabel(sc)}</div>
+        </div>
+      </div>
+
+      <div class="score-bars-grid">
+        ${dims.map(([lbl,k,mv])=>{
+          const v=d._score?.[k]||0; const p=v/mv*100;
+          const c=p>=78?'#0abf88':p>=50?'#f5c842':'#e8644a';
+          return `<div class="score-bar-item">
+            <div class="sb-header"><span class="sb-label">${lbl}</span><span class="sb-val" style="color:${c}">${v}/${mv}</span></div>
+            <div class="sb-bar"><div class="sb-bar-fill" style="width:${p.toFixed(0)}%;background:${c}"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:.65rem;font-size:.75rem">
+        <div style="background:var(--surf2);border-radius:7px;padding:.4rem .75rem;display:flex;justify-content:space-between;gap:.75rem;min-width:200px">
+          <span style="font-family:'DM Mono',monospace;color:var(--muted)">Keyword Density</span>
+          <span style="font-weight:700;color:${dens_c}">${dens.toFixed(2)}%</span>
+        </div>
+        <div style="font-family:'DM Mono',monospace;color:var(--muted)">
+          📝 ${(d.wordCount||0).toLocaleString()} words &nbsp;|&nbsp;
+          H1:${d.h1.length} H2:${d.h2.length} H3:${d.h3.length} &nbsp;|&nbsp;
+          ${d.hasFaq?'✅ FAQ':'❌ FAQ'} &nbsp; ${d.hasTable?'✅ Table':'❌ Table'}
+        </div>
+      </div>
+
+      ${d.title?`<div style="font-size:.78rem;margin-bottom:.25rem"><span style="font-family:'DM Mono',monospace;color:var(--muted)">TITLE: </span>${d.title.slice(0,90)}</div>`:''}
+      ${d.metaDesc?`<div style="font-size:.78rem;margin-bottom:.5rem"><span style="font-family:'DM Mono',monospace;color:var(--muted)">META: </span>${d.metaDesc.slice(0,130)}</div>`:''}
+      ${d.h2.length?`<div style="font-size:.7rem;font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:.35rem;letter-spacing:.06em">H2 SECTIONS</div>
+        ${d.h2.map(h=>`<div style="font-size:.8rem;color:var(--accent2);padding:.2rem 0 .2rem .75rem;border-left:2px solid var(--accent);margin:.15rem 0">→ ${h}</div>`).join('')}`:''}
+    </div>`;
+  });
+  return html;
+}
+
+// ── Keywords Tab ────────────────────────────────────────────────
+function renderKeywords({kw,valid,topTerms,myData}) {
+  let html = '';
+  const maxS = topTerms[0]?.[1]||1;
+
+  html += `<div class="section-title"><span class="section-dot" style="background:#f5c842"></span>
+    <h3>Top Terms Across Competitor Pages <span style="font-size:.72rem;font-family:'DM Mono',monospace;font-weight:400;color:var(--muted)">(TF-IDF weighted)</span></h3></div>`;
+  if (myData) html += `<p style="font-size:.75rem;color:var(--muted);margin-bottom:.75rem;font-family:'DM Mono',monospace">🟢 = found in your content &nbsp;&nbsp; 🔴 = missing from your content</p>`;
+
+  html += `<div class="term-list">`;
+  topTerms.slice(0,22).forEach(([term,score]) => {
+    const pct   = score/maxS;
+    const level = pct>.65?'High':pct>.38?'Medium':'Low';
+    const l_col = level==='High'?'#0abf88':level==='Medium'?'#f5c842':'#7a7a9a';
+    const bar_c = pct>.65?'#7c6af7':pct>.38?'#0dd9d3':'#7a7a9a';
+    const inMine= myData ? (tokenize(myData.text||'').includes(term)?'🟢 ':'🔴 ') : '';
+    html += `<div class="term-item">
+      <div class="term-header">
+        <span class="term-word">${inMine}${term}</span>
+        <span class="term-level" style="color:${l_col}">${level}</span>
+      </div>
+      <div class="term-pbar"><div class="term-fill" style="width:${(pct*100).toFixed(1)}%;background:${bar_c}"></div></div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  // Density comparison
+  html += `<div class="section-title" style="margin-top:1.5rem"><span class="section-dot" style="background:#0abf88"></span><h3>Keyword Density Comparison</h3></div>`;
+  html += `<div class="density-list">`;
+  if (myData) {
+    const d = kwDensity(myData.text||'', kw);
+    const c = (d>=0.5&&d<=2.0)?'#0abf88':d>0?'#f5c842':'#e8644a';
+    const tag = (d>=0.5&&d<=2.0)?'optimal':d>2.0?'high':d>0?'low':'none';
+    html += `<div class="density-item" style="border-color:rgba(124,106,247,.35)">
+      <span class="density-domain" style="color:var(--accent2)">⭐ Your Content</span>
+      <span class="density-val" style="color:${c}">${d.toFixed(2)}% <small style="font-size:.68rem;color:var(--muted);font-weight:400">(${tag})</small></span>
+    </div>`;
+  }
+  valid.forEach(d => {
+    const dd  = kwDensity(d.text||'', kw);
+    const dc  = (dd>=0.5&&dd<=2.0)?'#0abf88':dd>0?'#f5c842':'#e8644a';
+    const tag = (dd>=0.5&&dd<=2.0)?'optimal':dd>2.0?'high':dd>0?'low':'none';
+    html += `<div class="density-item">
+      <span class="density-domain">${d.domain}</span>
+      <span class="density-val" style="color:${dc}">${dd.toFixed(2)}% <small style="font-size:.68rem;color:var(--muted);font-weight:400">(${tag})</small></span>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+// ── Gap Analysis Tab ─────────────────────────────────────────────
+function renderGapAnalysis({valid,myData,myScores,h2gaps,missingTerms}) {
+  let html = '';
+
+  // Missing heading sections
+  html += `<div class="section-title"><span class="section-dot" style="background:#e8644a"></span><h3>Content Sections You're Missing</h3></div>`;
+  if (h2gaps.length) {
+    html += `<div class="gap-list">`;
+    h2gaps.slice(0,15).forEach(gap => {
+      const cnt  = valid.filter(d=>d.h2.some(h=>h.toLowerCase().includes(gap.toLowerCase().slice(0,20)))).length;
+      const prio = cnt>=valid.length*0.6?'High':cnt>=2?'Medium':'Low';
+      html += `<div class="gap-item">
+        <div><div class="gap-term">${gap}</div>
+          <div class="gap-sub">Used by ${cnt}/${valid.length} competitor${cnt!==1?'s':''}</div></div>
+        <span class="gap-prio" style="color:${prioColor(prio)}">● ${prio}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="success-box">✅ Your content covers all major H2 topics found in competitor pages.</div>`;
+  }
+
+  // Missing terms
+  html += `<div class="section-title" style="margin-top:1.5rem"><span class="section-dot" style="background:#f5c842"></span><h3>Missing Semantic Terms — Add These to Your Content</h3></div>`;
+  if (missingTerms.length) {
+    html += `<div class="missing-terms-grid">`;
+    missingTerms.slice(0,20).forEach(t => {
+      html += `<span class="missing-term">+ ${t}</span>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="success-box">✅ Your content uses all key semantic terms found across competitor pages.</div>`;
+  }
+
+  // Features competitors have
+  html += `<div class="section-title" style="margin-top:1.5rem"><span class="section-dot" style="background:#a89dff"></span><h3>Competitor Features You Don't Have</h3></div>`;
+  const feats = [
+    ['FAQ Section','hasFaq','Captures People Also Ask positions & featured snippets'],
+    ['Data Tables','hasTable','Improves scannability; favored in rich results'],
+    ['Bullet Lists','hasList','Boosts readability & featured snippet eligibility'],
+    ['Schema Markup','schema','Unlocks rich results — stars, breadcrumbs, FAQ boxes'],
+  ];
+  let foundAny = false;
+  feats.forEach(([lbl,key,desc]) => {
+    const have  = valid.filter(d=>key==='schema'?d[key]?.length>0:d[key]).length;
+    const iHave = key==='schema'? (myData.schema?.length>0) : myData[key];
+    if (have>0 && !iHave) {
+      foundAny = true;
+      html += `<div class="feat-item">
+        <div class="feat-info">
+          <div class="feat-name">${lbl}</div>
+          <div class="feat-desc">${desc}</div>
+        </div>
+        <div class="feat-count">${have}/${valid.length} competitors use this</div>
+      </div>`;
+    }
+  });
+  if (!foundAny) html += `<div class="success-box">✅ Your content already has all the features competitors use.</div>`;
+  return html;
+}
+
+// ── Suggestions Tab ──────────────────────────────────────────────
+function renderSuggestions({kw,valid,avgCompScore,bestComp,topTerms,myData,myScores,h2gaps,missingTerms}) {
+  const sug = buildSuggestions(myScores, myData, kw, topTerms, h2gaps, missingTerms, valid);
+  const total = myScores.total;
+  const grade = scoreGrade(total);
+  const g_col = scoreColor(total);
+  const gradeMsgs = {
+    A:'Outstanding — your content is highly competitive.',
+    B:'Good — a few targeted improvements will put you ahead.',
+    C:'Average — follow the suggestions below to outrank competitors.',
+    D:'Below Average — significant improvements needed.',
+    F:'Critical — major content overhaul required to compete.'
+  };
+
+  let html = `<div class="grade-box">
+    <div class="grade-letter" style="color:${g_col};text-shadow:0 0 30px rgba(${hexToRgb(g_col)},.4)">${grade}</div>
+    <div class="grade-info">
+      <div class="grade-msg">${gradeMsgs[grade]||''}</div>
+      <div class="grade-sub">
+        Your Score: <strong style="color:${g_col}">${total}/100</strong>
+        &nbsp;·&nbsp;
+        Competitor Average: <strong style="color:var(--accent2)">${avgCompScore}/100</strong>
+        &nbsp;·&nbsp;
+        Best Competitor: <strong style="color:var(--cyan)">${bestComp?._score?.total||0}/100 (${bestComp?.domain||''})</strong>
+        <br>
+        Apply the high-priority suggestions below to close the gap and outrank your competitors.
+      </div>
+    </div>
+  </div>`;
+
+  sug.forEach((s,i) => {
+    const pc = prioColor(s.priority);
+    const bg = s.priority==='High'?'rgba(232,100,74,.05)':s.priority==='Medium'?'rgba(245,200,66,.04)':'rgba(122,122,154,.04)';
+    const bd = s.priority==='High'?'rgba(232,100,74,.2)':s.priority==='Medium'?'rgba(245,200,66,.15)':'rgba(122,122,154,.15)';
+    const detail = (s.detail||'').replace(/\n/g,'<br>');
+    html += `<div class="sug-card" style="background:${bg};border:1px solid ${bd};animation-delay:${i*.04}s">
+      <div class="sug-header">
+        <div class="sug-meta">
+          <div class="sug-priority" style="color:${pc}">● ${s.priority.toUpperCase()} PRIORITY &nbsp;·&nbsp; ${s.cat}</div>
+          <div class="sug-title">${s.title}</div>
+        </div>
+        <div class="sug-impact">${s.impact}</div>
+      </div>
+      <div class="sug-detail">${detail}</div>
+    </div>`;
+  });
+
+  if (!sug.length) html += `<div class="success-box" style="padding:1.25rem">🎉 No major issues! Your content is already highly competitive.</div>`;
+  return html;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════════════════════════════
+
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  if (msg) { el.textContent = msg; el.classList.add('show'); }
+  else      { el.classList.remove('show'); }
+}
+
+// Enter key on keyword input
+document.getElementById('keyword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') runAnalysis();
+});
+</script>
+</body>
+</html>
