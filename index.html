@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evens Juel Digital Agency — Premium Plumbing Web Demos</title>
+  <meta name="description" content="Custom high-converting demo websites engineered specifically for top plumbing businesses. Experience interactive estimators, before/after sliders, and WhatsApp integration.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ════════════════════════════════════════════
+       DESIGN SYSTEM & RESET
+       ════════════════════════════════════════════ */
+    :root {
+      --bg: #0F172A;            /* Modern Premium Dark Slate */
+      --bg-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+      --surf: rgba(30, 41, 59, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --primary: #38BDF8;       /* Electric Sky Blue */
+      --secondary: #34D399;     /* Soft Mint Emerald */
+      --white: #FFFFFF;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --radius: 20px;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--white);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ════════════════════════════════════════════
+       HERO SECTION
+       ════════════════════════════════════════════ */
+    .hero-section {
+      text-align: center;
+      padding: 7rem 0 4rem;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .agency-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary);
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .hero-section h1 {
+      font-size: 4rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .hero-section h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-section p {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* ════════════════════════════════════════════
+       DEMO CARDS GRID
+       ════════════════════════════════════════════ */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 6rem;
+    }
+
+    .demo-card {
+      background: var(--surf);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(52, 131, 199, 0));
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .demo-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      z-index: 2;
+    }
+
+    .location-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #FBBF24;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .rating-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: #FBBF24;
+    }
+
+    .rating-badge span {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .demo-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+      z-index: 2;
+    }
+
+    .demo-card p.desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+      z-index: 2;
+    }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0.9rem;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      z-index: 2;
+      border: none;
+      cursor: pointer;
+    }
+
+    .demo-card:hover .btn-demo {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    /* ════════════════════════════════════════════
+       FEATURES SECTION
+       ════════════════════════════════════════════ */
+    .features-section {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    .feature-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .feature-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    .feature-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer p span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO SECTION ─── -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="agency-tag">Evens Juel Digital Agency</div>
+      <h1>Premium Plumbing <span>Web Demos</span></h1>
+      <p>We build ultra-premium, high-converting custom landing pages engineered specifically for top-tier plumbing businesses. Click any demo below to explore our state-of-the-art interactive estimators and trust systems.</p>
+    </div>
+  </section>
+
+  <!-- ─── DEMOS GRID ─── -->
+  <section class="container">
+    <div class="demo-grid">
+      <!-- Card 1 -->
+      <div class="demo-card">
+        <div>
+          <div class="card-meta">
+            <span class="location-badge">Melbourne, AU</span>
+            <div class="rating-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              5.0 <span>(696 Reviews)</span>
+            </div>
+          </div>
+          <h3>Around The Block Plumbing</h3>
+          <p class="desc">Engineered with a fresh royal blue and electric teal light corporate theme. Features a Melbournian 24/7 rapid dispatch highlight.</p>
+        </div>
+        <a href="around-the-block-plumbing/index.html" class="btn-demo">
+          Launch Live Website 🚀
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="demo-card">
+        <div>
+          <div class="card-meta">
+            <span class="location-badge">Chicago, US</span>
+            <div class="rating-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              4.9 <span>(305 Reviews)</span>
+            </div>
+          </div>
+          <h3>Sandoval Plumbing</h3>
+          <p class="desc">A chic navy and gold light suburban layout tailored for Chicago's leading residential plumbing & sewer snaking professionals.</p>
+        </div>
+        <a href="sandoval-plumbing/index.html" class="btn-demo">
+          Launch Live Website 🚀
+        </a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="demo-card">
+        <div>
+          <div class="card-meta">
+            <span class="location-badge">Queensland, AU</span>
+            <div class="rating-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              4.9 <span>(209 Reviews)</span>
+            </div>
+          </div>
+          <h3>K & K Taylor Plumbing (QLD)</h3>
+          <p class="desc">A fresh, ocean blue and mint green coastal layout optimized for Gold Coast commercial backflow tests and residential plumbing.</p>
+        </div>
+        <a href="kk-taylor-plumbing/index.html" class="btn-demo">
+          Launch Live Website 🚀
+        </a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="demo-card">
+        <div>
+          <div class="card-meta">
+            <span class="location-badge">East Texas, US</span>
+            <div class="rating-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              4.8 <span>(191 Reviews)</span>
+            </div>
+          </div>
+          <h3>Luca's Plumbing</h3>
+          <p class="desc">An energetic, crimson coral and charcoal slate layout designed to pitch friendly flat-rate plumbing in Longview and surrounds.</p>
+        </div>
+        <a href="lucas-plumbing/index.html" class="btn-demo">
+          Launch Live Website 🚀
+        </a>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="demo-card">
+        <div>
+          <div class="card-meta">
+            <span class="location-badge">El Paso, US</span>
+            <div class="rating-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              4.7 <span>(173 Reviews)</span>
+            </div>
+          </div>
+          <h3>Theodore & Sons Plumbing</h3>
+          <p class="desc">A warm terracotta copper and heritage green layout engineered to highlight multi-generational family craftsmanship and slab leak mapping.</p>
+        </div>
+        <a href="theodore-and-sons-plumbing/index.html" class="btn-demo">
+          Launch Live Website 🚀
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY OUR WEBSITES CONVERT ─── -->
+  <section class="features-section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 4rem;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Why Our Websites Out-Convert Competitors</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">Standard plumbing websites look outdated and leak leads. We engineer advanced interactive systems that turn visitors into high-paying bookings.</p>
+      </div>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          </div>
+          <h4>Interactive Price Calculators</h4>
+          <p>Allows homeowners to self-estimate their repairs. Proven to increase conversion rates by up to 40% on standard landing pages.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          </div>
+          <h4>Before/After Drag Sliders</h4>
+          <p>Visually establishes master-level capability. Customers can actively compare pipeline restoration jobs side-by-side.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+          </div>
+          <h4>Instant WhatsApp Booking</h4>
+          <p>Estimates translate directly into an auto-filled WhatsApp message sent straight to the plumber's dispatch phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>Evens Juel Digital Agency</span>. All rights reserved. Custom Demo Showcase.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

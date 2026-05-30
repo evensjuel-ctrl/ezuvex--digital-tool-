@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K & K Taylor Plumbing (QLD) Pty Ltd — Gold Coast's Premier Plumbers</title>
+  <meta name="description" content="Gold Coast's leading residential and commercial plumbing specialists. 4.9 Star Rated with 209+ reviews. Backflow prevention, maintenance, hot water & drain repairs.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ════════════════════════════════════════════
+       DESIGN SYSTEM & RESET
+       ════════════════════════════════════════════ */
+    :root {
+      --primary: #0284C7;       /* Fresh Ocean Blue */
+      --primary-light: #F0F9FF;
+      --secondary: #10B981;     /* Emerald Mint */
+      --secondary-light: #ECFDF5;
+      --dark: #0F172A;
+      --light: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --success: #10B981;
+      --amber: #F59E0B;
+      --shadow-sm: 0 2px 8px rgba(2, 132, 199, 0.04);
+      --shadow-md: 0 12px 24px rgba(2, 132, 199, 0.06);
+      --shadow-lg: 0 20px 40px rgba(2, 132, 199, 0.1);
+      --radius: 16px;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      font-weight: 700;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background-color: #047857;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════════════
+       HEADER / NAVIGATION
+       ════════════════════════════════════════════ */
+    header {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .logo svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* ════════════════════════════════════════════
+       HERO SECTION
+       ════════════════════════════════════════════ */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), transparent), var(--white);
+      padding: 6rem 0 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .trust-badge-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+
+    .trust-badge-mini svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #64748B;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-rating-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-rating-stars {
+      display: flex;
+      gap: 0.2rem;
+    }
+
+    .hero-rating-stars svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--amber);
+    }
+
+    .hero-rating-text {
+      font-size: 0.9rem;
+      color: #64748B;
+    }
+
+    .hero-rating-text strong {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .hero-img-container {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: all 0.5s ease;
+    }
+
+    .hero-img-container:hover img {
+      transform: scale(1.03);
+    }
+
+    .emergency-floating-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .emergency-floating-badge .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #EF4444;
+      position: relative;
+    }
+
+    .emergency-floating-badge .pulse-dot::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #EF4444;
+      animation: pulse 1.8s infinite;
+      top: 0;
+      left: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .emergency-floating-badge-text h4 {
+      font-size: 0.85rem;
+      color: #EF4444;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .emergency-floating-badge-text p {
+      font-size: 0.9rem;
+      margin: 0;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* ════════════════════════════════════════════
+       SERVICES SECTION
+       ════════════════════════════════════════════ */
+    .section-padding {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: #64748B;
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+      background-color: var(--primary);
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon svg {
+      fill: var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .service-card p {
+      color: #64748B;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-features-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .service-features-list li svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--secondary);
+    }
+
+    /* ════════════════════════════════════════════
+       BEFORE & AFTER WORK SLIDER
+       ════════════════════════════════════════════ */
+    .bg-white {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slider-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 480px;
+    }
+
+    .slider-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .img-before {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480"><rect width="800" height="480" fill="%23E2E8F0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%2364748B">Blocked/Corroded Pipes (Before)</text></svg>');
+    }
+
+    .img-after {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480"><rect width="800" height="480" fill="%23F0F9FF"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%230284C7">Premium High-Flow PVC Installation (After)</text></svg>');
+      width: 50%;
+    }
+
+    .slider-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background-color: var(--white);
+      cursor: ew-resize;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .slider-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      z-index: 11;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      border: 3px solid var(--white);
+      transition: transform 0.1s ease;
+    }
+
+    .slider-button:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .slider-button svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--white);
+    }
+
+    .slider-label {
+      position: absolute;
+      bottom: 20px;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      background-color: rgba(30, 41, 59, 0.75);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 5;
+    }
+
+    .label-before {
+      left: 20px;
+    }
+
+    .label-after {
+      right: 20px;
+    }
+
+    /* ════════════════════════════════════════════
+       INTERACTIVE ESTIMATOR SECTION
+       ════════════════════════════════════════════ */
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: flex-start;
+    }
+
+    .estimator-form-wrapper {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .estimator-title h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .estimator-title p {
+      color: #64748B;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #475569;
+      margin-bottom: 0.6rem;
+    }
+
+    .form-select-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-card-option {
+      background-color: var(--light);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .form-card-option:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .form-card-option.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .form-card-option input[type="radio"],
+    .form-card-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .form-card-option svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-card-option span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .estimator-result {
+      background-color: var(--primary-light);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      border: 1px dashed var(--primary);
+      text-align: center;
+      position: sticky;
+      top: 100px;
+    }
+
+    .estimator-result h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .estimator-result p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .estimate-price-box {
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .estimate-price-value {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: var(--font-heading);
+      line-height: 1.1;
+    }
+
+    .estimate-price-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+      margin-top: 0.4rem;
+    }
+
+    .estimator-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: left;
+      margin-top: 2rem;
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .estimator-perk-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .estimator-perk-item svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--success);
+    }
+
+    /* ════════════════════════════════════════════
+       GMB REVIEWS / SOCIAL PROOF
+       ════════════════════════════════════════════ */
+    .reviews-section {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reviews-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .reviews-header-wrap .section-header {
+      text-align: left;
+      margin: 0;
+    }
+
+    .reviews-score-card {
+      background-color: var(--light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reviews-score-card h3 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .reviews-score-card-stars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .reviews-score-card-stars .stars-row {
+      display: flex;
+      gap: 0.15rem;
+    }
+
+    .reviews-score-card-stars .stars-row svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--amber);
+    }
+
+    .reviews-score-card-stars p {
+      font-size: 0.85rem;
+      color: #64748B;
+      font-weight: 500;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .review-card {
+      background-color: var(--light);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      background-color: var(--white);
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .review-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      font-family: var(--font-heading);
+    }
+
+    .review-author-info h4 {
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .review-author-info p {
+      font-size: 0.8rem;
+      color: #64748B;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 0.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-stars svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--amber);
+    }
+
+    .review-card p.review-text {
+      color: #475569;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    /* ════════════════════════════════════════════
+       FAQ SECTION
+       ════════════════════════════════════════════ */
+    .faq-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .faq-trigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 1.8rem;
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .faq-trigger svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-content {
+      padding: 0 1.8rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item.active .faq-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-item.active .faq-content {
+      padding-bottom: 1.4rem;
+      max-height: 200px;
+    }
+
+    /* ════════════════════════════════════════════
+       CTA SECTION
+       ════════════════════════════════════════════ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #0369a1 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 4.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background-color: rgba(16, 185, 129, 0.15);
+      z-index: 1;
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.05);
+      z-index: 1;
+    }
+
+    .cta-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-banner h2 {
+      color: var(--white);
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.15rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .cta-banner-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner .btn-secondary {
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    }
+
+    .cta-banner .btn-outline-white {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .cta-banner .btn-outline-white:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════ */
+    footer {
+      background-color: #0B0F19;
+      color: #94A3B8;
+      padding: 5rem 0 3rem;
+      border-top: 1px solid #1E293B;
+      font-size: 0.95rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand p {
+      margin-bottom: 2rem;
+      max-width: 320px;
+    }
+
+    .footer-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-rating-score {
+      font-size: 1.5rem;
+      font-family: var(--font-heading);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .footer-title {
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-contact-item svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    .footer-contact-item p {
+      margin: 0;
+    }
+
+    .footer-contact-item strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVE MEDIA QUERIES
+       ════════════════════════════════════════════ */
+    @media (max-width: 968px) {
+      .hero-grid, .estimator-grid, .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .nav-wrapper {
+        height: 70px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .reviews-header-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding: 4rem 0 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .cta-banner {
+        padding: 3rem 1.5rem;
+      }
+
+      .cta-banner h2 {
+        font-size: 2.1rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-container {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER / NAVIGATION ─── -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+        K & K Taylor <span>Plumbing</span>
+      </a>
+      <nav>
+        <a href="#services">Our Services</a>
+        <a href="#projects">Before & After</a>
+        <a href="#estimator">Cost Calculator</a>
+        <a href="#reviews">Testimonials</a>
+      </nav>
+      <div class="header-cta">
+        <a href="tel:+61407732084" class="btn btn-outline" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">📞 +61 407 732 084</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── HERO SECTION ─── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="trust-badge-mini">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          Gold Coast's 4.9 Star Rated Coastal Experts
+        </div>
+        <h1>Gold Coast's Trusted <span>Coastal Plumbers</span></h1>
+        <p>K & K Taylor Plumbing (QLD) Pty Ltd is Gold Coast's first choice for commercial maintenance and residential safety upgrades. We combine coastal engineering expertise with direct transparent rates.</p>
+        <div class="hero-ctas">
+          <a href="#estimator" class="btn btn-primary">🔬 Online Price Tool</a>
+          <a href="https://wa.me/61407732084" target="_blank" class="btn btn-secondary">💬 Message on WhatsApp</a>
+        </div>
+        <div class="hero-rating-wrap">
+          <div class="hero-rating-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <div class="hero-rating-text">
+            <strong>4.9 out of 5</strong> rating based on <strong>209 GMB Reviews</strong>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img-container">
+        <img src="../assets/plumber-hero.png" alt="K & K Taylor Plumbing Gold Coast">
+        <div class="emergency-floating-badge">
+          <div class="pulse-dot"></div>
+          <div class="emergency-floating-badge-text">
+            <h4>Coastal Support</h4>
+            <p>24hr Emergency Line</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES SECTION ─── -->
+  <section id="services" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Premium Services</h2>
+        <p>Providing professional, clean, and reliable home service solutions. Certified backflow testers and commercial maintenance specialists.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-6h2v6zm0-8h-2V6h2v4z"/></svg>
+          </div>
+          <h3>Backflow Prevention</h3>
+          <p>Annual testing, repairs, and certification for backflow devices to keep your drinking water pure and compliant.</p>
+          <ul class="service-features-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              QBSC Certified testing
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Device repairs & upkeep
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Council compliance lodging
+            </li>
+          </ul>
+        </div>
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          </div>
+          <h3>Blocked Drains</h3>
+          <p>Clearing blocked toilets, stormwater mains, and kitchen drains using high-pressure jetters and drain cameras.</p>
+          <ul class="service-features-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              High-pressure water jetter
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              CCTV locating diagnostics
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Root cut blades
+            </li>
+          </ul>
+        </div>
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </div>
+          <h3>General Maintenance</h3>
+          <p>Leaking taps, toilet replacements, shower sealing, and scheduled residential safety health-checks.</p>
+          <ul class="service-features-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Tap washer replacements
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Water-saving nozzle upgrades
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Toilet suite upgrades
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RECENT WORK (BEFORE & AFTER SLIDER) ─── -->
+  <section id="projects" class="section-padding bg-white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gold Coast Project Restorations</h2>
+        <p>Slide to see how we replaced rusted beachside copper valves with premium modern PVC configurations.</p>
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider-container" id="sliderContainer">
+          <div class="slider-img img-before"></div>
+          <div class="slider-img img-after" id="afterImage"></div>
+          <div class="slider-bar" id="sliderBar"></div>
+          <div class="slider-button" id="sliderBtn">
+            <svg viewBox="0 0 24 24"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+          </div>
+          <span class="slider-label label-before">Corroded Joint</span>
+          <span class="slider-label label-after">Sealed Ocean PVC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INTERACTIVE COST ESTIMATOR ─── -->
+  <section id="estimator" class="section-padding">
+    <div class="container estimator-grid">
+      <div class="estimator-form-wrapper">
+        <div class="estimator-title">
+          <h3>Coastal Cost Calculator</h3>
+          <p>Select your required service and property details to calculate a ballpark range instantly. GST Included.</p>
+        </div>
+        
+        <div class="form-group">
+          <label>Required Service</label>
+          <div class="form-select-grid">
+            <div class="form-card-option active" data-value="170" onclick="selectService(this)">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+              <span>Blocked Toilet</span>
+            </div>
+            <div class="form-card-option" data-value="260" onclick="selectService(this)">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+              <span>Backflow Check</span>
+            </div>
+            <div class="form-card-option" data-value="130" onclick="selectService(this)">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+              <span>Tap Service</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Property Scope</label>
+          <div class="form-select-grid">
+            <div class="form-card-option active" data-multiplier="1.0" onclick="selectProp(this)">
+              <span>Residential</span>
+            </div>
+            <div class="form-card-option" data-multiplier="1.3" onclick="selectProp(this)">
+              <span>Commercial</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Service Window</label>
+          <div class="form-select-grid">
+            <div class="form-card-option active" data-extra="0" onclick="selectUrgency(this)">
+              <span>Standard (Next Day)</span>
+            </div>
+            <div class="form-card-option" data-extra="90" onclick="selectUrgency(this)">
+              <span>Emergency (&lt; 2hr)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimator-result">
+        <h3>Estimated Quote</h3>
+        <p>Based on your selections, your estimated service cost is:</p>
+        <div class="estimate-price-box">
+          <div class="estimate-price-value" id="priceDisplay">$170 - $200</div>
+          <div class="estimate-price-label">Estimated AUD (Inc. GST)</div>
+        </div>
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 1rem;" onclick="bookViaWhatsApp()">📱 Book Service via WhatsApp</button>
+        <a href="tel:+61407732084" class="btn btn-outline" style="width: 100%; background-color: var(--white);">📞 Call: +61 407 732 084</a>
+        
+        <div class="estimator-perks">
+          <div class="estimator-perk-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            No travel charges within Gold Coast
+          </div>
+          <div class="estimator-perk-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Licenced QBCC Plumbers & Gasfitters
+          </div>
+          <div class="estimator-perk-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            100% Satisfaction Guarantee
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS / SOCIAL PROOF ─── -->
+  <section id="reviews" class="section-padding reviews-section">
+    <div class="container">
+      <div class="reviews-header-wrap">
+        <div class="section-header">
+          <h2>Highly Recommended on the Gold Coast</h2>
+          <p>Over 200+ local families and strata managers trust K & K Taylor Plumbing for their maintenance needs.</p>
+        </div>
+        <div class="reviews-score-card">
+          <h3>4.9</h3>
+          <div class="reviews-score-card-stars">
+            <div class="stars-row">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <p>Based on 209 Verified Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-author">
+            <div class="review-avatar">TL</div>
+            <div class="review-author-info">
+              <h4>Thomas Lane</h4>
+              <p>Surfers Paradise, QLD</p>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="review-text">"Outstanding service! We had a backflow check required by council. The plumber arrived on time, was extremely friendly, conducted the testing quickly and lodged all compliance forms immediately. Highly recommend."</p>
+        </div>
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-author">
+            <div class="review-avatar">AW</div>
+            <div class="review-author-info">
+              <h4>Amanda Walsh</h4>
+              <p>Broadbeach, QLD</p>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="review-text">"We had a clogged stormwater line after the storm last week. The K&K team cleared it in under an hour using their locator camera. Honest, reliable, and neat plumbers."</p>
+        </div>
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-author">
+            <div class="review-avatar">MP</div>
+            <div class="review-author-info">
+              <h4>Michael P.</h4>
+              <p>Southport, QLD</p>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="review-text">"Called them to replace leaking taps in our master bathroom. Clean work, quality replacement fittings, and very fair price. Highly recommend their maintenance services."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ SECTION ─── -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find quick answers regarding our testing and maintenance operations on the Gold Coast.</p>
+      </div>
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            Are you registered for council backflow submissions?
+            <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-content">
+            Yes, absolutely. We hold full QBCC backflow endorsement and register all test reports directly with the Gold Coast City Council on the same day as testing.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            What is your emergency response window?
+            <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-content">
+            We operate a 24/7 emergency response service for major leaks, burst pipes, and raw sewerage backups. We average under 60 minutes for priority gold coast locations.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            Do you service hot water systems?
+            <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-content">
+            Yes, we provide complete repairs, element replacements, gas thermostat checks, and new system installations for all major hot water brands.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA SECTION ─── -->
+  <section class="container section-padding" style="padding-top: 0;">
+    <div class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>Need Quality Plumbing Support?</h2>
+        <p>Contact the Gold Coast's local professionals today. Book online or call for immediate assistance.</p>
+        <div class="cta-banner-buttons">
+          <a href="tel:+61407732084" class="btn btn-secondary">📞 Call +61 407 732 084</a>
+          <a href="https://wa.me/61407732084" target="_blank" class="btn btn-outline-white">💬 WhatsApp Booking</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          K & K Taylor
+        </a>
+        <p>Gold Coast's trusted residential and commercial maintenance specialists providing certified backflow tests, rapid drain snaking, and premium tap upgrades.</p>
+        <div class="footer-rating">
+          <span class="footer-rating-score">4.9</span>
+          <div class="hero-rating-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#projects">Recent Work</a></li>
+          <li><a href="#estimator">Cost Calculator</a></li>
+          <li><a href="#reviews">Testimonials</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact-info">
+        <h4 class="footer-title">Contact</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <div>
+            <strong>Direct Line</strong>
+            <p><a href="tel:+61407732084" style="color: var(--white); font-weight: 700;">+61 407 732 084</a></p>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div>
+            <strong>Service Area</strong>
+            <p><a href="https://www.google.com/maps/place/K+%26+K+Taylor+Plumbing+(QLD)+Pty+Ltd/data=!4m7!3m6!1s0x6b91116de91c3d05:0x80fc6f974dfa7d78!8m2!3d-27.9232602!4d153.3343473!16s%2Fg%2F1w0r020g!19sChIJBT0c6W0RkWsReH36TZdv_IA?authuser=0&rclk=1" target="_blank" style="text-decoration: underline;">Gold Coast and surrounds</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 K & K Taylor Plumbing (QLD) Pty Ltd. All rights reserved. Created for demonstration purposes.</p>
+      <p>QBCC Licence #1077320</p>
+    </div>
+  </footer>
+
+  <!-- ─── INTERACTIVE SCRIPTS ─── -->
+  <script>
+    /* --- Before/After Work Slider Logic --- */
+    const container = document.getElementById('sliderContainer');
+    const afterImg = document.getElementById('afterImage');
+    const sliderBar = document.getElementById('sliderBar');
+    const sliderBtn = document.getElementById('sliderBtn');
+
+    let isDragging = false;
+
+    function moveSlider(x) {
+      const rect = container.getBoundingClientRect();
+      let position = ((x - rect.left) / rect.width) * 100;
+      
+      if (position < 0) position = 0;
+      if (position > 100) position = 100;
+
+      afterImg.style.width = position + '%';
+      sliderBar.style.left = position + '%';
+      sliderBtn.style.left = position + '%';
+    }
+
+    container.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      moveSlider(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      moveSlider(e.clientX);
+    });
+
+    // Touch support
+    container.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      moveSlider(e.touches[0].clientX);
+    });
+    window.addEventListener('touchend', () => { isDragging = false; });
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      moveSlider(e.touches[0].clientX);
+    });
+
+
+    /* --- Interactive Cost Estimator Logic --- */
+    let selectedServiceCost = 170;
+    let selectedServiceName = "Blocked Toilet Clear";
+    let selectedMultiplier = 1.0;
+    let selectedPropName = "Residential";
+    let selectedUrgencyExtra = 0;
+    let selectedUrgencyName = "Standard Booking (Next Day)";
+
+    function selectService(element) {
+      const siblings = element.parentElement.children;
+      for (let s of siblings) { s.classList.remove('active'); }
+      element.classList.add('active');
+      
+      selectedServiceCost = parseInt(element.getAttribute('data-value'));
+      selectedServiceName = element.querySelector('span').innerText;
+      calculateQuote();
+    }
+
+    function selectProp(element) {
+      const siblings = element.parentElement.children;
+      for (let s of siblings) { s.classList.remove('active'); }
+      element.classList.add('active');
+
+      selectedMultiplier = parseFloat(element.getAttribute('data-multiplier'));
+      selectedPropName = element.querySelector('span').innerText;
+      calculateQuote();
+    }
+
+    function selectUrgency(element) {
+      const siblings = element.parentElement.children;
+      for (let s of siblings) { s.classList.remove('active'); }
+      element.classList.add('active');
+
+      selectedUrgencyExtra = parseInt(element.getAttribute('data-extra'));
+      selectedUrgencyName = element.querySelector('span').innerText;
+      calculateQuote();
+    }
+
+    function calculateQuote() {
+      const totalMin = Math.round((selectedServiceCost * selectedMultiplier) + selectedUrgencyExtra);
+      const totalMax = Math.round(totalMin * 1.15);
+      
+      document.getElementById('priceDisplay').innerText = `$${totalMin} - $${totalMax}`;
+    }
+
+    function bookViaWhatsApp() {
+      const totalMin = Math.round((selectedServiceCost * selectedMultiplier) + selectedUrgencyExtra);
+      const totalMax = Math.round(totalMin * 1.15);
+      const message = `Hi K & K Taylor Plumbing! 👋 I want to book a service.\n\n🛠️ Issue: ${selectedServiceName}\n🏢 Property: ${selectedPropName}\n⚡ Urgency: ${selectedUrgencyName}\n💵 Ballpark Estimate: $${totalMin}-$${totalMax}\n\nPlease get in touch soon. Thank you!`;
+      
+      const whatsappUrl = `https://wa.me/61407732084?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+
+    /* --- FAQ Accordion Logic --- */
+    function toggleFaq(button) {
+      const faqItem = button.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      const allItems = document.querySelectorAll('.faq-item');
+      allItems.forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.faq-content').style.maxHeight = null;
+      });
+
+      if (!isActive) {
+        faqItem.classList.add('active');
+        const content = faqItem.querySelector('.faq-content');
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    }
+  </script>
+</body>
+</html>
